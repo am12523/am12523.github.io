@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ananya Mittal — Data Scientist</title>
+<meta name="description" content="Ananya Mittal — data scientist. ML systems, real-time data pipelines, and analytics. NYU Economics & CS → UC Berkeley Master of Analytics." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230F0F0D'/><circle cx='16' cy='16' r='6' fill='%232B4FD8'/></svg>" />
+</head>
+<body>
+
+<canvas id="dots" aria-hidden="true"></canvas>
+
+<!-- ═══ NAV ═══ -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="#top">AM<span class="nav-dot">●</span><span class="nav-name">Ananya Mittal</span></a>
+    <nav class="nav-links" id="navLinks" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#writing">Writing</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-right">
+      <a class="btn btn-ink btn-sm" href="resume.pdf" target="_blank" rel="noopener">Resume</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ═══ HERO ═══ -->
+  <section class="hero">
+    <div class="container">
+      <p class="eyebrow reveal"><span class="pulse"></span>Open to data science &amp; analytics roles — 2026</p>
+      <h1 class="hero-title">
+        <span class="reveal d1">Ananya</span>
+        <span class="reveal d2">Mittal<span class="accent-dot">.</span></span>
+      </h1>
+      <p class="hero-sub reveal d3">Data scientist building <em>ML systems, real-time pipelines &amp; analytics</em> that turn messy data into decisions. Economics &amp; CS at NYU → Master of Analytics at UC Berkeley.</p>
+      <div class="hero-ctas reveal d4">
+        <a class="btn btn-ink" href="#projects">View projects<span class="btn-arrow">↓</span></a>
+        <a class="btn" href="#contact">Get in touch</a>
+      </div>
+    </div>
+    <div class="hero-stats reveal d5">
+      <div class="container stats-grid">
+        <div class="stat"><span class="stat-num" data-count="5" data-suffix="M+">0</span><span class="stat-label">transaction records analyzed</span></div>
+        <div class="stat"><span class="stat-num" data-count="100" data-prefix="$" data-suffix="K">0</span><span class="stat-label">simulated capital managed by my trading bot</span></div>
+        <div class="stat"><span class="stat-num" data-count="30" data-prefix="&lt;" data-suffix="s">0</span><span class="stat-label">latency, end-to-end ETL pipeline</span></div>
+        <div class="stat"><span class="stat-num" data-count="6" data-suffix="+">0</span><span class="stat-label">published data science articles</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ MARQUEE ═══ -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Python · SQL · Machine Learning · ETL Pipelines · Applied AI &amp; LLMs · A/B Testing · Tableau · AWS · Docker · scikit-learn · </span>
+      <span>Python · SQL · Machine Learning · ETL Pipelines · Applied AI &amp; LLMs · A/B Testing · Tableau · AWS · Docker · scikit-learn · </span>
+    </div>
+  </div>
+
+  <!-- ═══ ABOUT ═══ -->
+  <section class="section" id="about">
+    <div class="container">
+      <p class="section-label reveal">01 — About</p>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <h2>I like the problems that sit between statistics, engineering, and product.</h2>
+          <p>Over the last three years I've shipped fraud-detection models at <b>SAS</b>, audited 5M+ bank transactions at <b>EY</b>, and built the real-time data infrastructure behind a prediction-market platform at <b>Empire Sports Exchange</b> — from ETL pipelines on AWS to a live arbitrage engine.</p>
+          <p>Outside of work I led the <b>NYU Data Science Review</b> as Chief Editor and represented ~8,000 students as a <b>CAS Senator</b>. I care about analysis that's rigorous <i>and</i> readable.</p>
+        </div>
+        <aside class="about-side reveal d2">
+          <div class="edu-card">
+            <p class="mini-label">Education</p>
+            <div class="edu-item">
+              <div class="edu-top"><b>UC Berkeley</b><span class="mono-date">2026–27</span></div>
+              <p>Master of Analytics — College of Engineering, IEOR</p>
+            </div>
+            <div class="edu-item">
+              <div class="edu-top"><b>New York University</b><span class="mono-date">2022–26</span></div>
+              <p>B.A. Economics &amp; Computer Science, Minor in Data Science</p>
+              <p class="edu-honors">3.73 GPA · Dean's List · University Honors · Presidential Honors Scholar</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ EXPERIENCE ═══ -->
+  <section class="section section-alt" id="experience">
+    <div class="container">
+      <p class="section-label reveal">02 — Experience</p>
+      <h2 class="section-title reveal">Where I've worked</h2>
+
+      <div class="xp-list">
+        <article class="xp reveal">
+          <div class="xp-meta"><span class="mono-date">Jun 2025 — Apr 2026</span></div>
+          <div class="xp-main">
+            <h3>Data Science Intern <span class="xp-co">— Empire Sports Exchange</span></h3>
+            <ul>
+              <li>Built an end-to-end ETL pipeline (AWS EC2, Docker) for real-time sports news ingestion &amp; summarization across 5+ verticals, with under 30-second latency</li>
+              <li>Engineered a cross-exchange arbitrage engine over the Kalshi, Pinnacle &amp; Polymarket APIs to surface pricing inefficiencies</li>
+              <li>Developed a paper-trading bot managing $100K allocation across 10+ NFL markets with Kelly-criterion position sizing</li>
+              <li>Architected the product analytics dashboard live on esxtrade.com/markets — volume, engagement funnels &amp; market KPIs</li>
+            </ul>
+            <p class="xp-tags">AWS · Docker · Python · Streamlit · REST APIs</p>
+          </div>
+        </article>
+
+        <article class="xp reveal">
+          <div class="xp-meta"><span class="mono-date">Jul — Aug 2024</span></div>
+          <div class="xp-main">
+            <h3>Technical Intern, Fraud &amp; Risk <span class="xp-co">— SAS India</span></h3>
+            <ul>
+              <li>Designed a peer-group anomaly detection model to flag potential fraud accounts using clustering and statistical thresholds</li>
+              <li>Authored internal white papers and client-facing reports; researched mule-account networks to inform detection strategy</li>
+            </ul>
+            <p class="xp-tags">Anomaly detection · Clustering · Risk analytics</p>
+          </div>
+        </article>
+
+        <article class="xp reveal">
+          <div class="xp-meta"><span class="mono-date">Jun — Jul 2023</span></div>
+          <div class="xp-main">
+            <h3>Data Analyst Intern, Internal Audit <span class="xp-co">— EY India</span></h3>
+            <ul>
+              <li>Ran univariate, bivariate &amp; clustering analyses on 5M+ bank transaction records to surface anomalous patterns and audit-risk indicators</li>
+              <li>Built a reusable geospatial visualization module for mapping financial transactions across regions</li>
+            </ul>
+            <p class="xp-tags">Python · Clustering · Geospatial viz</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ PROJECTS ═══ -->
+  <section class="section" id="projects">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="section-label reveal">03 — Selected projects</p>
+          <h2 class="section-title reveal">Work I'm proud of</h2>
+        </div>
+        <a class="ghost-link reveal" href="https://github.com/am12523?tab=repositories" target="_blank" rel="noopener">All repos on GitHub ↗</a>
+      </div>
+
+      <div class="proj-grid">
+        <a class="proj reveal" href="https://github.com/am12523?tab=repositories" target="_blank" rel="noopener">
+          <div class="proj-top"><span class="proj-num">P·01</span><span class="proj-arrow">↗</span></div>
+          <h3>Cross-Exchange Arbitrage Engine</h3>
+          <p>Real-time detection engine integrating Kalshi, Pinnacle &amp; Polymarket APIs to surface pricing inefficiencies across prediction markets — used to uncover and optimize live trading opportunities.</p>
+          <p class="proj-tags">Python · REST APIs · Real-time data</p>
+        </a>
+        <a class="proj reveal d2" href="https://github.com/am12523?tab=repositories" target="_blank" rel="noopener">
+          <div class="proj-top"><span class="proj-num">P·02</span><span class="proj-arrow">↗</span></div>
+          <h3>Automated Paper-Trading Bot</h3>
+          <p>Bot managing $100K in simulated capital across 10+ NFL prediction markets, with real-time order reconciliation and Kelly-criterion position sizing to improve simulated liquidity.</p>
+          <p class="proj-tags">Python · Quant · Order management</p>
+        </a>
+        <a class="proj reveal" href="https://github.com/am12523?tab=repositories" target="_blank" rel="noopener">
+          <div class="proj-top"><span class="proj-num">P·03</span><span class="proj-arrow">↗</span></div>
+          <h3>Real-Time Sports News ETL + F1 Telemetry</h3>
+          <p>End-to-end pipeline on AWS EC2 with Docker: ingestion, processing &amp; summarization across 5+ sports with &lt;30s latency — plus a live F1 telemetry dashboard and geospatial driver tracking in Streamlit.</p>
+          <p class="proj-tags">AWS · Docker · Streamlit · LLM summarization</p>
+        </a>
+        <a class="proj reveal d2" href="https://github.com/am12523?tab=repositories" target="_blank" rel="noopener">
+          <div class="proj-top"><span class="proj-num">P·04</span><span class="proj-arrow">↗</span></div>
+          <h3>Bank Transaction Anomaly Analysis</h3>
+          <p>Unsupervised clustering (K-Means, DBSCAN) and statistical outlier detection on large-scale transaction data, producing actionable segmentation and audit-risk reports.</p>
+          <p class="proj-tags">scikit-learn · Clustering · Anomaly detection</p>
+        </a>
+        <a class="proj reveal" href="https://github.com/am12523?tab=repositories" target="_blank" rel="noopener">
+          <div class="proj-top"><span class="proj-num">P·05</span><span class="proj-arrow">↗</span></div>
+          <h3>Loan Approval Prediction</h3>
+          <p>Classification model predicting loan-approval outcomes with feature engineering, cross-validation, and model selection across KNN and regression baselines.</p>
+          <p class="proj-tags">scikit-learn · Classification · Feature engineering</p>
+        </a>
+        <a class="proj reveal d2" href="https://github.com/am12523?tab=repositories" target="_blank" rel="noopener">
+          <div class="proj-top"><span class="proj-num">P·06</span><span class="proj-arrow">↗</span></div>
+          <h3>World Bank Financial Inclusion</h3>
+          <p>Analysis of global financial-inclusion indicators in Python &amp; R — visualizations revealing wealth-inequality trends to support policy implementation.</p>
+          <p class="proj-tags">Python · R · Data viz · Policy</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ SKILLS ═══ -->
+  <section class="section section-alt" id="skills">
+    <div class="container">
+      <p class="section-label reveal">04 — Toolbox</p>
+      <h2 class="section-title reveal">What I work with</h2>
+
+      <div class="skills-grid">
+        <div class="skills-groups">
+          <div class="skill-group reveal">
+            <p class="mini-label">Languages &amp; tools</p>
+            <div class="chips"><span>Python</span><span>SQL</span><span>R</span><span>Java</span><span>C</span><span>Bash</span><span>Git</span><span>Tableau</span><span>Power BI</span><span>AWS EC2</span><span>Docker</span><span>Excel</span></div>
+          </div>
+          <div class="skill-group reveal">
+            <p class="mini-label">Machine learning</p>
+            <div class="chips"><span>Supervised &amp; unsupervised</span><span>Anomaly detection</span><span>Clustering</span><span>Classification</span><span>Regression</span><span>Feature engineering</span><span>Model evaluation</span></div>
+          </div>
+          <div class="skill-group reveal">
+            <p class="mini-label">Applied AI &amp; LLMs</p>
+            <div class="chips"><span>RAG</span><span>Agentic AI</span><span>Prompt engineering</span><span>LLM workflows</span><span>Semantic search</span></div>
+          </div>
+          <div class="skill-group reveal">
+            <p class="mini-label">Data engineering &amp; statistics</p>
+            <div class="chips"><span>ETL pipelines</span><span>Warehousing</span><span>REST APIs</span><span>Web scraping</span><span>Real-time processing</span><span>A/B testing</span><span>Hypothesis testing</span><span>Experimental design</span></div>
+          </div>
+        </div>
+
+        <div class="chart-card reveal d2">
+          <div class="chart-head">
+            <p class="mini-label">Interactive — hover the bars</p>
+            <div class="chart-toggle">
+              <button class="chart-btn active" data-chart="time">Time split</button>
+              <button class="chart-btn" data-chart="stack">Toolkit mileage</button>
+            </div>
+          </div>
+          <canvas id="chartCanvas" height="300" role="img" aria-label="Interactive bar chart"></canvas>
+          <p class="chart-note">Drawn with raw canvas, no chart library — a data portfolio should draw its own charts.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ WRITING ═══ -->
+  <section class="section" id="writing">
+    <div class="container">
+      <p class="section-label reveal">05 — Writing</p>
+      <div class="writing-grid">
+        <div class="reveal">
+          <h2 class="section-title">I also write about data.</h2>
+          <p class="writing-lede">6+ published articles on data science tutorials, research analysis, economic policy and global financial trends — plus three years editing other people's work as Chief Editor of the NYU Data Science Review, where our team grew viewership by 40%.</p>
+          <p class="writing-topics">Topics: the blue economy &amp; small-island states · global wealth diversity · gender-rights policy · D-Tale tutorials · CSR frameworks</p>
+        </div>
+        <div class="writing-links reveal d2">
+          <a class="pub-card" href="https://medium.com/@am12523" target="_blank" rel="noopener">
+            <span class="mini-label">Publication</span>
+            <b>NYU Data Science Review</b>
+            <span class="pub-role">Publication Head &amp; Chief Editor · Staff Writer</span>
+            <span class="pub-go">Read on Medium ↗</span>
+          </a>
+          <a class="pub-card" href="https://theeconreview.com/" target="_blank" rel="noopener">
+            <span class="mini-label">Publication</span>
+            <b>Economics Review at NYU</b>
+            <span class="pub-role">Secretary &amp; Treasurer · Staff Writer</span>
+            <span class="pub-go">Visit site ↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ CONTACT ═══ -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <p class="section-label light reveal">06 — Contact</p>
+      <h2 class="contact-title reveal">Let's build something<br/>with data<span class="accent-dot">.</span></h2>
+      <a class="contact-email reveal d2" href="mailto:ananya0414@gmail.com">ananya0414@gmail.com<span class="email-arrow">→</span></a>
+      <div class="contact-links reveal d3">
+        <a href="https://www.linkedin.com/in/ananya--mittal/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href="https://github.com/am12523" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="https://medium.com/@am12523" target="_blank" rel="noopener">Medium ↗</a>
+        <a href="resume.pdf" target="_blank" rel="noopener">Resume ⤓</a>
+      </div>
+    </div>
+    <footer class="footer">
+      <div class="container footer-inner">
+        <span>© 2026 Ananya Mittal</span>
+        <span class="footer-note">Designed &amp; hand-coded — no templates</span>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </footer>
+  </section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
