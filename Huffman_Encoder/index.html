@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Huffman coding, step by step</title>
+<meta name="description" content="Type some text and watch a Huffman tree get built one merge at a time.">
+<style>
+  :root { --paper:#fbfaf6; --ink:#23211d; --soft:#6d685e; --line:#d9d4c7; --zero:#1f6f8b; --one:#c2551e; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.5 Georgia, 'Times New Roman', serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 36px 20px 60px; }
+  h1 { font-size: 2rem; line-height:1.15; margin: 0 0 6px; font-weight: 600; }
+  p { max-width: 62ch; margin: 0 0 18px; }
+  .soft { color: var(--soft); }
+  a { color: inherit; }
+  label { display:block; font-size:.95rem; margin-bottom:6px; }
+  textarea { width:100%; min-height:64px; font:15px/1.5 ui-monospace, Menlo, Consolas, monospace; padding:10px 12px;
+    border:1px solid var(--line); background:#fff; color:inherit; border-radius:3px; resize:vertical; }
+  .controls { display:flex; flex-wrap:wrap; gap:10px 14px; align-items:center; margin:18px 0 8px; }
+  button { font:inherit; font-size:.95rem; padding:6px 14px; background:var(--ink); color:var(--paper); border:0; border-radius:3px; cursor:pointer; min-width:74px; }
+  button.plain { background:transparent; color:var(--ink); border:1px solid var(--line); min-width:0; }
+  input[type=range] { flex:1 1 200px; accent-color: var(--ink); }
+  :focus-visible { outline:2px solid var(--zero); outline-offset:2px; }
+  #note { min-height:3em; }
+  .tree { overflow-x:auto; border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:10px 0; }
+  svg { display:block; margin:0 auto; }
+  svg text { font:13px ui-monospace, Menlo, Consolas, monospace; text-anchor:middle; fill:var(--ink); }
+  svg .bit { font-size:12px; font-weight:700; }
+  .row { display:grid; grid-template-columns: minmax(220px, 300px) 1fr; gap:36px; margin-top:26px; }
+  table { border-collapse:collapse; width:100%; font:14px ui-monospace, Menlo, Consolas, monospace; font-variant-numeric:tabular-nums; }
+  th { text-align:left; font-weight:400; color:var(--soft); }
+  td, th { padding:3px 10px 3px 0; border-bottom:1px solid var(--line); }
+  .bits { font:14px/1.7 ui-monospace, Menlo, Consolas, monospace; overflow-wrap:anywhere; max-height:210px; overflow:auto; }
+  .bits span:nth-child(even) { color:var(--one); } .bits span:nth-child(odd) { color:var(--zero); }
+  h2 { font-size:1.1rem; margin:0 0 8px; }
+  dl { display:grid; grid-template-columns:auto 1fr; gap:2px 14px; margin:16px 0 0; font-variant-numeric:tabular-nums; }
+  dt { color:var(--soft); } dd { margin:0; }
+  @media (max-width:680px) { .row { grid-template-columns:1fr; gap:24px; } h1 { font-size:1.6rem; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Huffman coding, step by step</h1>
+  <p class="soft">Common letters get short codes, rare ones get long codes. Type something, then step through the merges that build the tree.
+    <a href="https://github.com/am12523/Huffman_Encoder">Java version and notes</a></p>
+  <label for="text">Text</label>
+  <textarea id="text" maxlength="400" spellcheck="false">she sells sea shells</textarea>
+  <div class="controls">
+    <button id="play">Play</button>
+    <button id="back" class="plain" aria-label="Previous merge">Back</button>
+    <button id="next" class="plain" aria-label="Next merge">Next</button>
+    <input id="step" type="range" min="0" value="0" aria-label="Merge number">
+  </div>
+  <p id="note" aria-live="polite"></p>
+  <div class="tree" id="tree"></div>
+  <div class="row">
+    <div><h2>Codes</h2><table><thead><tr><th>Letter</th><th>Count</th><th>Code</th></tr></thead><tbody id="codes"></tbody></table></div>
+    <div><h2>Encoded</h2><div class="bits" id="bits"></div><dl id="stats"></dl></div>
+  </div>
+</main>
+<script type="module">
+import { build, decode, entropy, layout } from './huffman.js';
+const $ = id => document.getElementById(id), NS = 'http://www.w3.org/2000/svg';
+const show = ch => ch === ' ' ? '␣' : ch === '\n' ? '↵' : ch;
+const name = n => n.ch !== undefined ? `“${show(n.ch)}” (${n.n})` : `the group of ${n.n}`;
+let h, timer = null;
+
+function el(tag, attrs, parent, text) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text !== undefined) e.textContent = text;
+  parent.append(e); return e;
+}
+
+function draw() {
+  const step = +$('step').value, holder = $('tree');
+  holder.replaceChildren();
+  $('back').disabled = step === 0; $('next').disabled = step >= h.merges.length;
+  if (!h.root) { $('note').textContent = 'Type at least one letter.'; return; }
+  const { cols, depth } = layout(h.root), gx = Math.max(38, Math.min(70, 860 / cols)), gy = 58, r = 17;
+  const W = cols * gx + 20, H = depth * gy + 74, X = n => 10 + gx * (n.x + .5), Y = n => 26 + n.d * gy;
+  const svg = el('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': `Huffman tree after ${step} merges` }, holder);
+  const done = h.merges.slice(0, step), current = done.at(-1);
+  for (const n of done) for (const [kid, bit, color] of [[n.left, '0', 'var(--zero)'], [n.right, '1', 'var(--one)']]) {
+    el('line', { x1: X(n), y1: Y(n), x2: X(kid), y2: Y(kid), stroke: color, 'stroke-width': n === current ? 3 : 1.5 }, svg);
+    const mx = (X(n) + X(kid)) / 2 + (bit === '0' ? -8 : 8);
+    el('text', { x: mx, y: (Y(n) + Y(kid)) / 2 - 4, class: 'bit', style: `fill:${color}` }, svg, bit);
+  }
+  for (const n of [...done, ...h.leaves]) {
+    const leaf = n.ch !== undefined;
+    el('circle', { cx: X(n), cy: Y(n), r, fill: n === current ? 'var(--ink)' : leaf ? '#fff' : '#eeeade', stroke: leaf ? 'var(--ink)' : '#a49d8d' }, svg);
+    el('text', { x: X(n), y: Y(n) + 4.5, style: n === current ? 'fill:var(--paper)' : '' }, svg, leaf ? show(n.ch) : n.n);
+    if (leaf) el('text', { x: X(n), y: Y(n) + 34, style: 'fill:var(--soft);font-size:12px' }, svg, n.n);
+  }
+  $('note').textContent = h.merges.length === 0 ? 'Only one kind of letter. It still needs one bit each time, or the decoder would not know how many there were.'
+    : step === 0 ? `${h.leaves.length} different letters, each with its count. The first merge joins the two smallest.`
+    : `Merge ${step} of ${h.merges.length}: ${name(current.left)} and ${name(current.right)} are the two smallest, so they join into ${current.n}.`
+      + (step === h.merges.length ? ' That is the whole tree. Read a code from the top down: left is 0, right is 1.' : '');
+}
+
+function refresh(toEnd) {
+  h = build($('text').value);
+  $('step').max = h.merges.length;
+  $('step').value = toEnd ? h.merges.length : Math.min($('step').value, h.merges.length);
+  const text = [...$('text').value], bits = text.map(c => h.codes[c]);
+  $('codes').replaceChildren(...[...h.counts].sort((a, b) => h.codes[a[0]].length - h.codes[b[0]].length || b[1] - a[1]).map(([c, n]) => {
+    const tr = document.createElement('tr');
+    for (const v of [show(c), n, h.codes[c]]) tr.append(Object.assign(document.createElement('td'), { textContent: v }));
+    return tr;
+  }));
+  $('bits').replaceChildren(...bits.map((b, i) => Object.assign(document.createElement('span'), { textContent: b, title: show(text[i]) })));
+  const total = bits.join('').length, n = text.length, facts = n ? [
+    ['At 8 bits a letter', `${n * 8} bits`],
+    ['Huffman', `${total} bits (${Math.round(100 * total / (n * 8))}%), not counting the code table`],
+    ['Average', `${(total / n).toFixed(2)} bits per letter`],
+    ['Limit (entropy)', `${entropy(h.counts).toFixed(2)} bits per letter`],
+    ['Decoded again', decode(bits.join(''), h.root) === $('text').value ? 'matches the text' : 'does not match']] : [];
+  $('stats').replaceChildren(...facts.flatMap(([k, v]) => [Object.assign(document.createElement('dt'), { textContent: k }), Object.assign(document.createElement('dd'), { textContent: v })]));
+  draw();
+}
+function stop() { clearInterval(timer); timer = null; $('play').textContent = 'Play'; }
+function move(by) { $('step').value = +$('step').value + by; draw(); }
+$('text').addEventListener('input', () => { stop(); refresh(true); });
+$('step').addEventListener('input', () => { stop(); draw(); });
+$('back').onclick = () => { stop(); move(-1); };
+$('next').onclick = () => { stop(); move(1); };
+$('play').onclick = () => {
+  if (timer) return stop();
+  if (+$('step').value >= h.merges.length) $('step').value = 0;
+  draw(); $('play').textContent = 'Pause';
+  timer = setInterval(() => { move(1); if (+$('step').value >= h.merges.length) stop(); }, 1100);
+};
+refresh(true);
+</script>
+</body>
+</html>

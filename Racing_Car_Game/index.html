@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lane Dodger</title>
+<meta name="description" content="A small driving game: stay out of the other cars' way for as long as you can.">
+<style>
+  :root { --bg:#22303a; --fg:#f2efe6; --soft:#a9b7bd; --go:#f0b429; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.45 'Trebuchet MS', 'Gill Sans', Verdana, sans-serif; min-height:100vh; display:grid; place-items:center; }
+  main { display:flex; gap:34px; align-items:flex-start; padding:16px; }
+  .road { position:relative; }
+  canvas { display:block; height:min(600px, calc(100vh - 32px)); width:auto; touch-action:none; background:#3d4247; }
+  aside { width:200px; padding-top:8px; }
+  h1 { font-size:1.7rem; line-height:1.1; margin:0 0 10px; }
+  p { margin:0 0 16px; color:var(--soft); }
+  .num { font-size:2.1rem; line-height:1; font-variant-numeric:tabular-nums; margin:0 0 14px; color:var(--fg); }
+  .num small { display:block; font-size:.85rem; color:var(--soft); margin-bottom:5px; }
+  button { font:inherit; font-weight:700; padding:10px 20px; border:0; border-radius:4px; background:var(--go); color:#22303a; cursor:pointer; }
+  :focus-visible { outline:3px solid var(--fg); outline-offset:2px; }
+  #over { position:absolute; inset:0; display:grid; place-content:center; justify-items:center; text-align:center; background:rgba(20,28,34,.72); padding:0 28px; }
+  #over[hidden] { display:none; }
+  #over strong { font-size:1.6rem; } #over p { color:var(--fg); margin:6px 0 16px; }
+  a { color:var(--fg); }
+  @media (max-width:640px) {
+    main { flex-direction:column; gap:10px; align-items:center; padding:10px; }
+    aside { width:100%; max-width:400px; display:grid; grid-template-columns:1fr auto auto; gap:0 18px; align-items:end; padding:0; order:-1; }
+    aside p.help { display:none; } h1 { font-size:1.15rem; margin:0; } .num { font-size:1.3rem; margin:0; } .num small { font-size:.75rem; margin:0; }
+    canvas { height:auto; width:min(100vw - 20px, 400px, (100vh - 90px) * .667); }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="road">
+    <canvas id="c" width="400" height="600" aria-label="Road seen from above"></canvas>
+    <div id="over"><strong id="title">Lane Dodger</strong><p id="line">Arrow keys or A and D. On a phone, hold the left or right side.</p><button id="go">Start</button></div>
+  </div>
+  <aside>
+    <h1>Lane Dodger</h1>
+    <p class="help">Stay out of the way. Traffic gets faster the further you go.</p>
+    <div class="num"><small>Cars passed</small><span id="passed">0</span></div>
+    <div class="num"><small>Best</small><span id="best">0</span></div>
+    <p class="help">Rewritten for the browser from my first Java game. <a href="https://github.com/am12523/Racing_Car_Game">Code</a></p>
+  </aside>
+</main>
+<script type="module">
+import { ROAD, CAR, newGame, step } from './game.js';
+const $ = id => document.getElementById(id), ctx = $('c').getContext('2d');
+const COLORS = ['#c94f3d', '#e8e4d8', '#5d8a5a', '#7c6aa8'];
+let game = newGame(), playing = false, last = 0, best = 0;
+const held = new Set();
+try { best = +localStorage.getItem('lane-dodger-best') || 0; } catch { /* private mode */ }
+$('best').textContent = best;
+
+function box(x, y, w, h, r, fill) { ctx.fillStyle = fill; ctx.beginPath(); ctx.roundRect(x, y, w, h, r); ctx.fill(); }
+function drawCar(x, y, color, ours) {
+  const { width: w, height: h } = CAR;
+  for (const [dx, dy] of [[-3, 13], [w - 4, 13], [-3, h - 29], [w - 4, h - 29]]) box(x + dx, y + dy, 7, 17, 2, '#17191b');
+  box(x, y, w, h, 11, color);
+  box(x + 6, y + 22, w - 12, 13, 3, '#26323a');                       // windscreen
+  box(x + 7, y + 38, w - 14, 20, 3, 'rgba(255,255,255,.18)');         // roof
+  box(x + 8, y + 61, w - 16, 8, 2, '#26323a');
+  const front = ours ? y + 3 : y + h - 7;
+  box(x + 5, front, 9, 4, 2, '#fff3c4'); box(x + w - 14, front, 9, 4, 2, '#fff3c4');
+}
+function draw() {
+  ctx.fillStyle = '#3d4247'; ctx.fillRect(0, 0, ROAD.width, ROAD.height);
+  ctx.fillStyle = '#cfd3cf';
+  for (let l = 1; l < ROAD.lanes; l++)
+    for (let y = game.distance % 70 - 70; y < ROAD.height; y += 70) ctx.fillRect(l * ROAD.width / ROAD.lanes - 2, y, 4, 34);
+  for (const o of game.others) drawCar(o.x, o.y, COLORS[o.color], false);
+  drawCar(game.x, game.y, '#2f7fd1', true);
+}
+function frame(now) {
+  const dt = Math.min(.05, (now - last) / 1000); last = now;        // cap long pauses, e.g. a hidden tab
+  if (playing) {
+    step(game, dt, held.has('right') - held.has('left'));
+    $('passed').textContent = game.passed;
+    if (game.over) end();
+  }
+  draw(); requestAnimationFrame(frame);
+}
+function start() { game = newGame(); playing = true; held.clear(); $('over').hidden = true; $('passed').textContent = 0; }
+function end() {
+  playing = false;
+  const record = game.passed > best;
+  if (record) { best = game.passed; $('best').textContent = best; try { localStorage.setItem('lane-dodger-best', best); } catch { /* ignore */ } }
+  $('title').textContent = 'Crash';
+  $('line').textContent = `You passed ${game.passed} car${game.passed === 1 ? '' : 's'}${record ? '. New best.' : '.'}`;
+  $('go').textContent = 'Drive again'; $('over').hidden = false; $('go').focus();
+}
+const KEYS = { ArrowLeft: 'left', a: 'left', A: 'left', ArrowRight: 'right', d: 'right', D: 'right' };
+addEventListener('keydown', e => { if (KEYS[e.key]) { held.add(KEYS[e.key]); e.preventDefault(); } });
+addEventListener('keyup', e => held.delete(KEYS[e.key]));
+addEventListener('blur', () => held.clear());
+const side = e => { const r = $('c').getBoundingClientRect(); held.clear(); held.add(e.clientX < r.left + r.width / 2 ? 'left' : 'right'); };
+$('c').addEventListener('pointerdown', e => { $('c').setPointerCapture(e.pointerId); side(e); });
+$('c').addEventListener('pointermove', e => { if (e.buttons) side(e); });
+for (const t of ['pointerup', 'pointercancel']) $('c').addEventListener(t, () => held.clear());
+$('go').onclick = start;
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

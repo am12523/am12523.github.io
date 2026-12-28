@@ -1,0 +1,3891 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <title>Bank transactions by city</title>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_5c0f605971a71517c1b5c1848405ff7c {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    <div style="position:fixed;top:12px;left:60px;z-index:999;background:#fff;padding:10px 14px;border-radius:6px;box-shadow:0 1px 5px rgba(0,0,0,.25);font:14px/1.45 system-ui,sans-serif;max-width:300px"><b>Bank transactions by city</b><br>India, August to October 2016. Bubble area shows the number of transactions. Hover for amounts. <a href="https://github.com/am12523/EY_Internship_Bank_Transactions_Dataset">Code</a></div>
+    
+            <div class="folium-map" id="map_5c0f605971a71517c1b5c1848405ff7c" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_5c0f605971a71517c1b5c1848405ff7c = L.map(
+                "map_5c0f605971a71517c1b5c1848405ff7c",
+                {
+                    center: [22.5, 80.0],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 5,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_246bae86c85f772ca8edd51560c85508 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_246bae86c85f772ca8edd51560c85508.addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            var circle_marker_240ca7e5401300a8e8beb68b11adc8a0 = L.circleMarker(
+                [28.65195, 77.23149],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 30.0, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_240ca7e5401300a8e8beb68b11adc8a0.bindTooltip(
+                `<div>
+                     <b>Delhi</b><br>155,947 transactions<br>median ₹500<br>total ₹26.7 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_690f520a689a70aafbb46f3d972dfc01 = L.circleMarker(
+                [19.07283, 72.88261],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 25.006285620156316, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_690f520a689a70aafbb46f3d972dfc01.bindTooltip(
+                `<div>
+                     <b>Mumbai</b><br>103,596 transactions<br>median ₹575<br>total ₹18.0 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a297bde90b80a33613121b42c11f6f9a = L.circleMarker(
+                [12.97194, 77.59369],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 22.786085489958538, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_a297bde90b80a33613121b42c11f6f9a.bindTooltip(
+                `<div>
+                     <b>Bengaluru</b><br>83,747 transactions<br>median ₹449<br>total ₹12.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2ccc3523b6a05b2e569e501b2a4db5d0 = L.circleMarker(
+                [28.4601, 77.02635],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 21.576179077866758, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_2ccc3523b6a05b2e569e501b2a4db5d0.bindTooltip(
+                `<div>
+                     <b>Gurugram</b><br>73,818 transactions<br>median ₹497<br>total ₹11.2 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7e8a92c5e52e1e4c161735198a1b6314 = L.circleMarker(
+                [28.58, 77.33],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15.379588885957999, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_7e8a92c5e52e1e4c161735198a1b6314.bindTooltip(
+                `<div>
+                     <b>Noida</b><br>32,784 transactions<br>median ₹450<br>total ₹4.4 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5ac9786ed4c297474dbd59b1be666e0f = L.circleMarker(
+                [13.08784, 80.27847],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14.844071314521392, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_5ac9786ed4c297474dbd59b1be666e0f.bindTooltip(
+                `<div>
+                     <b>Chennai</b><br>30,009 transactions<br>median ₹486<br>total ₹4.5 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_103fb42f21661b732b489d8f63fe9838 = L.circleMarker(
+                [18.51957, 73.85535],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 13.99294172520107, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_103fb42f21661b732b489d8f63fe9838.bindTooltip(
+                `<div>
+                     <b>Pune</b><br>25,851 transactions<br>median ₹442<br>total ₹4.0 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d0f247e548cd3b479932f3282ba9ce00 = L.circleMarker(
+                [17.38405, 78.45636],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 13.380094225671302, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_d0f247e548cd3b479932f3282ba9ce00.bindTooltip(
+                `<div>
+                     <b>Hyderabad</b><br>23,049 transactions<br>median ₹412<br>total ₹3.6 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_54d602ab76907f3dbb595ee937c4ec4e = L.circleMarker(
+                [19.19704, 72.96355],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 13.026398815281357, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_54d602ab76907f3dbb595ee937c4ec4e.bindTooltip(
+                `<div>
+                     <b>Thane</b><br>21,505 transactions<br>median ₹470<br>total ₹2.7 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_34eb0df077106ad284d2b39412254567 = L.circleMarker(
+                [22.56263, 88.36304],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.662906442617237, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_34eb0df077106ad284d2b39412254567.bindTooltip(
+                `<div>
+                     <b>Kolkata</b><br>19,974 transactions<br>median ₹592<br>total ₹6.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_75c4d601bf934cbe1c7a960e6ecb6863 = L.circleMarker(
+                [28.66535, 77.43915],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.60340905461099, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_75c4d601bf934cbe1c7a960e6ecb6863.bindTooltip(
+                `<div>
+                     <b>Ghaziabad</b><br>15,834 transactions<br>median ₹510<br>total ₹2.6 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_823daaedb939a2fa712773bab98f4cf8 = L.circleMarker(
+                [19.03681, 73.01582],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.819502519113241, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_823daaedb939a2fa712773bab98f4cf8.bindTooltip(
+                `<div>
+                     <b>Navi Mumbai</b><br>13,080 transactions<br>median ₹555<br>total ₹2.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ea3f3ef0d0f3d79be503dcd4e5161c57 = L.circleMarker(
+                [23.02579, 72.58727],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.57166381426058, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_ea3f3ef0d0f3d79be503dcd4e5161c57.bindTooltip(
+                `<div>
+                     <b>Ahmedabad</b><br>12,264 transactions<br>median ₹480<br>total ₹2.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9626110b9b9476752e91c25e5591b7bd = L.circleMarker(
+                [28.41124, 77.31316],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.273778916187382, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_9626110b9b9476752e91c25e5591b7bd.bindTooltip(
+                `<div>
+                     <b>Faridabad</b><br>11,318 transactions<br>median ₹420<br>total ₹1.5 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1b0d824949b9389f195bb146df5db540 = L.circleMarker(
+                [26.91962, 75.78781],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.810091964290086, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_1b0d824949b9389f195bb146df5db540.bindTooltip(
+                `<div>
+                     <b>Jaipur</b><br>9,921 transactions<br>median ₹400<br>total ₹1.4 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3a56ef4b1b78159eced2b2776b87bf0b = L.circleMarker(
+                [30.73629, 76.7884],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.673144674245295, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_3a56ef4b1b78159eced2b2776b87bf0b.bindTooltip(
+                `<div>
+                     <b>Chandigarh</b><br>9,526 transactions<br>median ₹503<br>total ₹1.5 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_90a110263762230bc8f86758b34e7a6b = L.circleMarker(
+                [26.83928, 80.92313],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.024070488751894, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_90a110263762230bc8f86758b34e7a6b.bindTooltip(
+                `<div>
+                     <b>Lucknow</b><br>7,763 transactions<br>median ₹500<br>total ₹1.2 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_aaceb2dd833b52fa4255dbdf2e3ddead = L.circleMarker(
+                [30.67995, 76.72211],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.61354767597428, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_aaceb2dd833b52fa4255dbdf2e3ddead.bindTooltip(
+                `<div>
+                     <b>Mohali</b><br>6,741 transactions<br>median ₹500<br>total ₹1.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_201f93ae3ed2c14f28b8c4b948ce6529 = L.circleMarker(
+                [21.19594, 72.83023],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.193536144868993, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_201f93ae3ed2c14f28b8c4b948ce6529.bindTooltip(
+                `<div>
+                     <b>Surat</b><br>5,770 transactions<br>median ₹300<br>total ₹0.7 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_82b4d6d8e5422fae8c0546ce79a302d9 = L.circleMarker(
+                [19.99727, 73.79096],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.820071119765219, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_82b4d6d8e5422fae8c0546ce79a302d9.bindTooltip(
+                `<div>
+                     <b>Nashik</b><br>4,970 transactions<br>median ₹400<br>total ₹0.6 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_44043987cebb6394449993d541650031 = L.circleMarker(
+                [30.91204, 75.85379],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.799661411490426, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_44043987cebb6394449993d541650031.bindTooltip(
+                `<div>
+                     <b>Ludhiana</b><br>4,928 transactions<br>median ₹500<br>total ₹0.8 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_23753b1e0f16738f209266e77194d65e = L.circleMarker(
+                [17.73308, 83.31622],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.561974251605661, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_23753b1e0f16738f209266e77194d65e.bindTooltip(
+                `<div>
+                     <b>Visakhapatnam</b><br>4,452 transactions<br>median ₹499<br>total ₹1.0 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_985970656de127b720c2f125a726399b = L.circleMarker(
+                [30.32443, 78.03392],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.483941864098495, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_985970656de127b720c2f125a726399b.bindTooltip(
+                `<div>
+                     <b>Dehradun</b><br>4,301 transactions<br>median ₹353<br>total ₹0.5 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0e72ca3c54226705fe227e5da408623a = L.circleMarker(
+                [22.71792, 75.8333],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.264870683300524, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_0e72ca3c54226705fe227e5da408623a.bindTooltip(
+                `<div>
+                     <b>Indore</b><br>3,891 transactions<br>median ₹500<br>total ₹0.7 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fc5ac752c52f02c7cd831379235d973f = L.circleMarker(
+                [22.29941, 73.20812],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.264322605076414, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_fc5ac752c52f02c7cd831379235d973f.bindTooltip(
+                `<div>
+                     <b>Vadodara</b><br>3,890 transactions<br>median ₹500<br>total ₹0.7 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f08cac1677fa9485328f1a32a5d79511 = L.circleMarker(
+                [31.62234, 74.87534],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.227439499006068, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_f08cac1677fa9485328f1a32a5d79511.bindTooltip(
+                `<div>
+                     <b>Amritsar</b><br>3,823 transactions<br>median ₹399<br>total ₹0.6 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ba9c41db14d1c9729697ed03de825141 = L.circleMarker(
+                [27.18333, 78.01667],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.122751792441276, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_ba9c41db14d1c9729697ed03de825141.bindTooltip(
+                `<div>
+                     <b>Agra</b><br>3,636 transactions<br>median ₹450<br>total ₹0.6 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f7f8e01d2e2f780ae67803c8d7925b19 = L.circleMarker(
+                [21.14631, 79.08491],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.09430691162114, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_f7f8e01d2e2f780ae67803c8d7925b19.bindTooltip(
+                `<div>
+                     <b>Nagpur</b><br>3,586 transactions<br>median ₹465<br>total ₹0.5 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_768a299d416f188835545c4dfdfb5b2e = L.circleMarker(
+                [11.00555, 76.96612],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.081728366037581, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_768a299d416f188835545c4dfdfb5b2e.bindTooltip(
+                `<div>
+                     <b>Coimbatore</b><br>3,564 transactions<br>median ₹510<br>total ₹0.7 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_07f285d012c34b27e65acb92f2ea2a5b = L.circleMarker(
+                [26.46523, 80.34975],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.069110937500108, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_07f285d012c34b27e65acb92f2ea2a5b.bindTooltip(
+                `<div>
+                     <b>Kanpur</b><br>3,542 transactions<br>median ₹459<br>total ₹0.5 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_93e1b390d036c483a978419248af0dd2 = L.circleMarker(
+                [28.98002, 77.70636],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.98377811259957, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_93e1b390d036c483a978419248af0dd2.bindTooltip(
+                `<div>
+                     <b>Meerut</b><br>3,395 transactions<br>median ₹600<br>total ₹0.6 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f9b892992516ae1114ad9728405a8be1 = L.circleMarker(
+                [30.69461, 76.8504],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.9341855804141295, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_f9b892992516ae1114ad9728405a8be1.bindTooltip(
+                `<div>
+                     <b>Panchkula</b><br>3,311 transactions<br>median ₹500<br>total ₹0.5 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9e1b9eeeb58deab4d11e78bcce0291d1 = L.circleMarker(
+                [19.87757, 75.34226],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.933591427185579, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_9e1b9eeeb58deab4d11e78bcce0291d1.bindTooltip(
+                `<div>
+                     <b>Aurangabad</b><br>3,310 transactions<br>median ₹399<br>total ₹0.4 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_033e830cff21cddea736e75f44f89c53 = L.circleMarker(
+                [28.49615, 77.53601],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.906162684904597, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_033e830cff21cddea736e75f44f89c53.bindTooltip(
+                `<div>
+                     <b>Greater Noida</b><br>3,264 transactions<br>median ₹350<br>total ₹0.4 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_53714b627f8d33b4ab833201cd140feb = L.circleMarker(
+                [26.1844, 91.7458],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.660910388419779, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_53714b627f8d33b4ab833201cd140feb.bindTooltip(
+                `<div>
+                     <b>Guwahati</b><br>2,867 transactions<br>median ₹359<br>total ₹0.5 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_101d2ef25b0675cec41bd45ee7db67fb = L.circleMarker(
+                [16.29974, 80.45729],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.655799167234875, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_101d2ef25b0675cec41bd45ee7db67fb.bindTooltip(
+                `<div>
+                     <b>Guntur</b><br>2,859 transactions<br>median ₹298<br>total ₹0.5 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_55500c150ec573fa5c230a3c9fd20684 = L.circleMarker(
+                [31.32556, 75.57917],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.641706319669721, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_55500c150ec573fa5c230a3c9fd20684.bindTooltip(
+                `<div>
+                     <b>Jalandhar</b><br>2,837 transactions<br>median ₹471<br>total ₹0.5 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fa745b8739fadf186e9c744aaab164e0 = L.circleMarker(
+                [23.25469, 77.40289],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.586736453145516, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_fa745b8739fadf186e9c744aaab164e0.bindTooltip(
+                `<div>
+                     <b>Bhopal</b><br>2,752 transactions<br>median ₹434<br>total ₹0.4 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8f7d0447b85c64c4e33844b8b7ad35c8 = L.circleMarker(
+                [24.58584, 73.71346],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.532896240374902, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_8f7d0447b85c64c4e33844b8b7ad35c8.bindTooltip(
+                `<div>
+                     <b>Udaipur</b><br>2,670 transactions<br>median ₹442<br>total ₹0.4 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_570cf02cbd3cb2f654a5ef6a34b0b4b3 = L.circleMarker(
+                [25.59408, 85.13563],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.488288016039688, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_570cf02cbd3cb2f654a5ef6a34b0b4b3.bindTooltip(
+                `<div>
+                     <b>Patna</b><br>2,603 transactions<br>median ₹500<br>total ₹0.4 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_218d94904ed7d5a48c3400b599342397 = L.circleMarker(
+                [23.34316, 85.3094],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.250345081666917, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_218d94904ed7d5a48c3400b599342397.bindTooltip(
+                `<div>
+                     <b>Ranchi</b><br>2,260 transactions<br>median ₹450<br>total ₹0.4 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5d0e0562612551c95fb9cef4db239748 = L.circleMarker(
+                [9.93988, 76.26022],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.2438666994685645, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_5d0e0562612551c95fb9cef4db239748.bindTooltip(
+                `<div>
+                     <b>Ernakulam</b><br>2,251 transactions<br>median ₹620<br>total ₹0.5 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_172d8b4d074a7c9fa684dc00abc90d2b = L.circleMarker(
+                [28.199, 76.6183],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.219275159125307, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_172d8b4d074a7c9fa684dc00abc90d2b.bindTooltip(
+                `<div>
+                     <b>Rewari</b><br>2,217 transactions<br>median ₹220<br>total ₹0.2 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d74d6674595ef945749dd682f31c08f7 = L.circleMarker(
+                [30.33625, 76.3922],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.186435723529515, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_d74d6674595ef945749dd682f31c08f7.bindTooltip(
+                `<div>
+                     <b>Patiala</b><br>2,172 transactions<br>median ₹500<br>total ₹0.4 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7401b7c3d47839fdf2c90274d2e79f35 = L.circleMarker(
+                [17.42841, 78.49361],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.147318758772965, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_7401b7c3d47839fdf2c90274d2e79f35.bindTooltip(
+                `<div>
+                     <b>Secunderabad</b><br>2,119 transactions<br>median ₹400<br>total ₹0.4 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6fabef79955d68c7b72e4afca17527a4 = L.circleMarker(
+                [22.57688, 88.31857],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.11071644141758, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_6fabef79955d68c7b72e4afca17527a4.bindTooltip(
+                `<div>
+                     <b>Howrah</b><br>2,070 transactions<br>median ₹385<br>total ₹0.3 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_dd7d9506e58fd46b9a2d7ec56955e7ef = L.circleMarker(
+                [29.38747, 76.96825],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.106957266096967, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_dd7d9506e58fd46b9a2d7ec56955e7ef.bindTooltip(
+                `<div>
+                     <b>Panipat</b><br>2,065 transactions<br>median ₹372<br>total ₹0.3 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f7e2b87902510167af38dfb25b3bd75f = L.circleMarker(
+                [27.56246, 76.625],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.053842971668971, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_f7e2b87902510167af38dfb25b3bd75f.bindTooltip(
+                `<div>
+                     <b>Alwar</b><br>1,995 transactions<br>median ₹200<br>total ₹0.2 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1fdca7f8e20a6dd71a0acc2baa341e3a = L.circleMarker(
+                [25.44478, 81.84322],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.036188333761358, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_1fdca7f8e20a6dd71a0acc2baa341e3a.bindTooltip(
+                `<div>
+                     <b>Allahabad</b><br>1,972 transactions<br>median ₹400<br>total ₹1.2 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_606dbd4083768c15154793e0b80989de = L.circleMarker(
+                [28.99478, 77.01937],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.001346309257292, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_606dbd4083768c15154793e0b80989de.bindTooltip(
+                `<div>
+                     <b>Sonipat</b><br>1,927 transactions<br>median ₹300<br>total ₹0.3 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2e09a139ea5aa0638cd49216db5b234f = L.circleMarker(
+                [30.65622, 76.82093],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.969245425787246, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_2e09a139ea5aa0638cd49216db5b234f.bindTooltip(
+                `<div>
+                     <b>Zirakpur</b><br>1,886 transactions<br>median ₹500<br>total ₹0.3 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_762d15a9da60196f8e41f32966515598 = L.circleMarker(
+                [22.29161, 70.79322],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.9344050732120905, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_762d15a9da60196f8e41f32966515598.bindTooltip(
+                `<div>
+                     <b>Rajkot</b><br>1,842 transactions<br>median ₹344<br>total ₹0.3 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_88b1c458c6e3f28fcd4ce56afd1d9f1d = L.circleMarker(
+                [21.23333, 81.63333],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.8854078675201755, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_88b1c458c6e3f28fcd4ce56afd1d9f1d.bindTooltip(
+                `<div>
+                     <b>Raipur</b><br>1,781 transactions<br>median ₹423<br>total ₹0.3 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0a0426d368e8663eb730fd33a797ae62 = L.circleMarker(
+                [16.69563, 74.23167],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.826482385224679, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_0a0426d368e8663eb730fd33a797ae62.bindTooltip(
+                `<div>
+                     <b>Kolhapur</b><br>1,709 transactions<br>median ₹443<br>total ₹0.2 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_136128ef9d83172ae07a74fc7706a7fe = L.circleMarker(
+                [26.71004, 88.42851],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.7288718403688055, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_136128ef9d83172ae07a74fc7706a7fe.bindTooltip(
+                `<div>
+                     <b>Siliguri</b><br>1,593 transactions<br>median ₹217<br>total ₹0.2 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b9c458a778c9204876df14c0b03dac97 = L.circleMarker(
+                [12.91723, 74.85603],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.7245858759827914, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_b9c458a778c9204876df14c0b03dac97.bindTooltip(
+                `<div>
+                     <b>Mangalore</b><br>1,588 transactions<br>median ₹600<br>total ₹0.3 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0c6bea4bd88aeb611960110ae9fa8da4 = L.circleMarker(
+                [28.36678, 79.43167],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.7245858759827914, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_0c6bea4bd88aeb611960110ae9fa8da4.bindTooltip(
+                `<div>
+                     <b>Bareilly</b><br>1,588 transactions<br>median ₹300<br>total ₹0.2 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3675fb1da64d2163b0403296a32ba824 = L.circleMarker(
+                [22.80278, 86.18545],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.719433802272345, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_3675fb1da64d2163b0403296a32ba824.bindTooltip(
+                `<div>
+                     <b>Jamshedpur</b><br>1,582 transactions<br>median ₹400<br>total ₹0.2 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5beec3924607d1bbd1ccdad33e7939de = L.circleMarker(
+                [27.88145, 78.07464],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.709100260901105, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_5beec3924607d1bbd1ccdad33e7939de.bindTooltip(
+                `<div>
+                     <b>Aligarh</b><br>1,570 transactions<br>median ₹254<br>total ₹0.2 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f2efa27c5fc356c05b9a3a49b57ed780 = L.circleMarker(
+                [29.69197, 76.98448],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.690052339859138, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_f2efa27c5fc356c05b9a3a49b57ed780.bindTooltip(
+                `<div>
+                     <b>Karnal</b><br>1,548 transactions<br>median ₹437<br>total ₹0.4 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5a525bb337be8785e9e299e8639ea5df = L.circleMarker(
+                [12.73647, 77.83264],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.6356313009079075, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_5a525bb337be8785e9e299e8639ea5df.bindTooltip(
+                `<div>
+                     <b>Hosur</b><br>1,486 transactions<br>median ₹250<br>total ₹0.2 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_157c7fabe5193f08cdac9de6705eb4e5 = L.circleMarker(
+                [29.9679, 77.54522],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.584588254059495, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_157c7fabe5193f08cdac9de6705eb4e5.bindTooltip(
+                `<div>
+                     <b>Saharanpur</b><br>1,429 transactions<br>median ₹288<br>total ₹0.2 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_01d8d302c3381fc45f9249f53f726bad = L.circleMarker(
+                [26.26841, 73.00594],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.576436387149325, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_01d8d302c3381fc45f9249f53f726bad.bindTooltip(
+                `<div>
+                     <b>Jodhpur</b><br>1,420 transactions<br>median ₹500<br>total ₹0.3 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0285126085a96f9d6be57acc1d8d2347 = L.circleMarker(
+                [18.0, 79.58333],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.563704184471936, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_0285126085a96f9d6be57acc1d8d2347.bindTooltip(
+                `<div>
+                     <b>Warangal</b><br>1,406 transactions<br>median ₹220<br>total ₹0.2 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_775dfb1ec54236f1d1a12178052a648d = L.circleMarker(
+                [28.83893, 78.77684],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.549075225196305, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_775dfb1ec54236f1d1a12178052a648d.bindTooltip(
+                `<div>
+                     <b>Moradabad</b><br>1,390 transactions<br>median ₹298<br>total ₹0.2 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_48fdf60520d1ceb3e7abb1c30355eadc = L.circleMarker(
+                [30.74632, 76.64689],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.540809421761961, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_48fdf60520d1ceb3e7abb1c30355eadc.bindTooltip(
+                `<div>
+                     <b>Kharar</b><br>1,381 transactions<br>median ₹388<br>total ₹0.2 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4b6657c9e4493d026964300e3b7b389c = L.circleMarker(
+                [9.58692, 76.52132],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.520490008962848, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_4b6657c9e4493d026964300e3b7b389c.bindTooltip(
+                `<div>
+                     <b>Kottayam</b><br>1,359 transactions<br>median ₹444<br>total ₹0.2 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_87ca265d1dfc357373a2bd60de5141c7 = L.circleMarker(
+                [30.36099, 76.79782],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.518634660894742, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_87ca265d1dfc357373a2bd60de5141c7.bindTooltip(
+                `<div>
+                     <b>Ambala</b><br>1,357 transactions<br>median ₹314<br>total ₹0.2 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_097ae6dd9e6cf869a03223435782ec82 = L.circleMarker(
+                [20.37175, 72.90493],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.449953061180532, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_097ae6dd9e6cf869a03223435782ec82.bindTooltip(
+                `<div>
+                     <b>Vapi</b><br>1,284 transactions<br>median ₹250<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f4cc31197d0fce8ebe7de0d5b40791c7 = L.circleMarker(
+                [20.27241, 85.83385],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.4298358040545915, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_f4cc31197d0fce8ebe7de0d5b40791c7.bindTooltip(
+                `<div>
+                     <b>Bhubaneshwar</b><br>1,263 transactions<br>median ₹470<br>total ₹0.2 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2392bf82f76334ec04f9977c4cc83178 = L.circleMarker(
+                [28.21024, 76.86056],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.426948297622731, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_2392bf82f76334ec04f9977c4cc83178.bindTooltip(
+                `<div>
+                     <b>Bhiwadi</b><br>1,260 transactions<br>median ₹397<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7633fd7d740d962b101886735f10609c = L.circleMarker(
+                [32.73528, 74.86167],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.420197385247699, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_7633fd7d740d962b101886735f10609c.bindTooltip(
+                `<div>
+                     <b>Jammu</b><br>1,253 transactions<br>median ₹650<br>total ₹0.3 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c3eb4a4b649544086e9ebd8aaf45ef95 = L.circleMarker(
+                [25.18254, 75.83907],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.420197385247699, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_c3eb4a4b649544086e9ebd8aaf45ef95.bindTooltip(
+                `<div>
+                     <b>Kota</b><br>1,253 transactions<br>median ₹345<br>total ₹0.2 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_20827a5f781709c8f07c3cfaec55c733 = L.circleMarker(
+                [25.31668, 83.01041],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.4153637527310226, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_20827a5f781709c8f07c3cfaec55c733.bindTooltip(
+                `<div>
+                     <b>Varanasi</b><br>1,248 transactions<br>median ₹356<br>total ₹0.2 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e52956d0aa1ed617ac7f5f1b79ac3825 = L.circleMarker(
+                [11.65376, 78.15538],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.401777830370397, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_e52956d0aa1ed617ac7f5f1b79ac3825.bindTooltip(
+                `<div>
+                     <b>Salem</b><br>1,234 transactions<br>median ₹500<br>total ₹0.2 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_56e26a3c55373cd2bd5acf9000d2df85 = L.circleMarker(
+                [31.10442, 77.16662],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.364508293970778, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_56e26a3c55373cd2bd5acf9000d2df85.bindTooltip(
+                `<div>
+                     <b>Shimla</b><br>1,196 transactions<br>median ₹382<br>total ₹0.2 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1d8336755ba06dccb2df85a7167a81ab = L.circleMarker(
+                [16.50745, 80.6466],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.356586970890729, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_1d8336755ba06dccb2df85a7167a81ab.bindTooltip(
+                `<div>
+                     <b>Vijayawada</b><br>1,188 transactions<br>median ₹392<br>total ₹0.2 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_62df3171fd71c6613b1542138be81f50 = L.circleMarker(
+                [23.25572, 87.85691],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.3476435345632645, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_62df3171fd71c6613b1542138be81f50.bindTooltip(
+                `<div>
+                     <b>Burdwan</b><br>1,179 transactions<br>median ₹299<br>total ₹0.2 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_82eaaa442e42774fa21fef5e283d2f6f = L.circleMarker(
+                [23.21667, 72.68333],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.3115237877633295, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_82eaaa442e42774fa21fef5e283d2f6f.bindTooltip(
+                `<div>
+                     <b>Gandhinagar</b><br>1,143 transactions<br>median ₹281<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1b3ebb9eade33579a07d05b659e9800e = L.circleMarker(
+                [9.93988, 76.26022],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.294269581918357, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_1b3ebb9eade33579a07d05b659e9800e.bindTooltip(
+                `<div>
+                     <b>Kochi</b><br>1,126 transactions<br>median ₹500<br>total ₹0.2 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_04fa2455d61a8a90b3c3a9ab7b6d466d = L.circleMarker(
+                [14.44992, 79.98697],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.2850822585895205, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_04fa2455d61a8a90b3c3a9ab7b6d466d.bindTooltip(
+                `<div>
+                     <b>Nellore</b><br>1,117 transactions<br>median ₹300<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d63efdca0a2568e1435aeb8aa296313a = L.circleMarker(
+                [23.79759, 86.42992],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.272774724250866, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_d63efdca0a2568e1435aeb8aa296313a.bindTooltip(
+                `<div>
+                     <b>Dhanbad</b><br>1,105 transactions<br>median ₹300<br>total ₹0.7 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fbd3254df0e62c1bb1833c0e4a758876 = L.circleMarker(
+                [30.20747, 74.93893],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.262467302766556, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_fbd3254df0e62c1bb1833c0e4a758876.bindTooltip(
+                `<div>
+                     <b>Bathinda</b><br>1,095 transactions<br>median ₹270<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4e0868ee9ec8473a169197af91288300 = L.circleMarker(
+                [28.98, 79.4],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.251074627788107, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_4e0868ee9ec8473a169197af91288300.bindTooltip(
+                `<div>
+                     <b>Rudrapur</b><br>1,084 transactions<br>median ₹120<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ff651729d03f75d8a5d7949bac26d86f = L.circleMarker(
+                [29.44768, 75.67206],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.247957513953415, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_ff651729d03f75d8a5d7949bac26d86f.bindTooltip(
+                `<div>
+                     <b>Gorakhpur</b><br>1,081 transactions<br>median ₹299<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ff75ddb86437e81af5d04a8011bc03c4 = L.circleMarker(
+                [8.4855, 76.94924],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.241710283215948, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_ff75ddb86437e81af5d04a8011bc03c4.bindTooltip(
+                `<div>
+                     <b>Trivandrum</b><br>1,075 transactions<br>median ₹693<br>total ₹0.2 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_147a207e0626af130219e28fb39ae374 = L.circleMarker(
+                [12.9184, 79.13255],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.2270652622516405, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_147a207e0626af130219e28fb39ae374.bindTooltip(
+                `<div>
+                     <b>Vellore</b><br>1,061 transactions<br>median ₹325<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_117500c2fb0d88e20379578ff0b5d84f = L.circleMarker(
+                [22.08005, 82.15543],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.20385504284995, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_117500c2fb0d88e20379578ff0b5d84f.bindTooltip(
+                `<div>
+                     <b>Bilaspur</b><br>1,039 transactions<br>median ₹295<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a7e93964e5cb7590e25b7ce0bf5cb38b = L.circleMarker(
+                [28.89447, 76.58917],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.173956399470525, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_a7e93964e5cb7590e25b7ce0bf5cb38b.bindTooltip(
+                `<div>
+                     <b>Rohtak</b><br>1,011 transactions<br>median ₹250<br>total ₹0.2 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9c61ec37744c2c318cee09078497d1fd = L.circleMarker(
+                [12.83515, 79.70006],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.170728548544728, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_9c61ec37744c2c318cee09078497d1fd.bindTooltip(
+                `<div>
+                     <b>Kancheepuram</b><br>1,008 transactions<br>median ₹296<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ab9596687e7bcab2b2de8d15f95fc4ff = L.circleMarker(
+                [30.12796, 77.28371],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.130516327648195, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_ab9596687e7bcab2b2de8d15f95fc4ff.bindTooltip(
+                `<div>
+                     <b>Yamunanagar</b><br>971 transactions<br>median ₹254<br>total ₹0.2 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_367db78eb6557a4fd60c4c55fec0914d = L.circleMarker(
+                [22.90877, 88.39674],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.12941897175379, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_367db78eb6557a4fd60c4c55fec0914d.bindTooltip(
+                `<div>
+                     <b>Hooghly</b><br>970 transactions<br>median ₹466<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7d4f99e60a0ddf220b80d40c5386595b = L.circleMarker(
+                [10.51667, 76.21667],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.119517202400049, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_7d4f99e60a0ddf220b80d40c5386595b.bindTooltip(
+                `<div>
+                     <b>Thrissur</b><br>961 transactions<br>median ₹531<br>total ₹0.2 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_da131945e86da806ac9ad17a9de057e5 = L.circleMarker(
+                [26.22983, 78.17337],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.105132424535842, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_da131945e86da806ac9ad17a9de057e5.bindTooltip(
+                `<div>
+                     <b>Gwalior</b><br>948 transactions<br>median ₹320<br>total ₹0.2 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ac3bc4be47ded155f4a1daf19013fc30 = L.circleMarker(
+                [12.29791, 76.63925],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.102910648270865, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_ac3bc4be47ded155f4a1daf19013fc30.bindTooltip(
+                `<div>
+                     <b>Mysore</b><br>946 transactions<br>median ₹600<br>total ₹0.2 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4ca2b2c0b89539f6d8341e99b29f59f6 = L.circleMarker(
+                [10.8155, 78.69651],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.09176636924518, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_4ca2b2c0b89539f6d8341e99b29f59f6.bindTooltip(
+                `<div>
+                     <b>Trichy</b><br>936 transactions<br>median ₹515<br>total ₹0.2 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ed80f98d2c01cfaf31971ef57191a349 = L.circleMarker(
+                [23.16697, 79.95006],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.076063879546343, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_ed80f98d2c01cfaf31971ef57191a349.bindTooltip(
+                `<div>
+                     <b>Jabalpur</b><br>922 transactions<br>median ₹316<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fdc77bf82ad910c0e91ef0cd76cd1d3b = L.circleMarker(
+                [12.96763, 79.94197],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.063642390468999, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_fdc77bf82ad910c0e91ef0cd76cd1d3b.bindTooltip(
+                `<div>
+                     <b>Sriperumbudur</b><br>911 transactions<br>median ₹100<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_32de5b26e6fd6dae1dc80293eb79bc84 = L.circleMarker(
+                [9.919, 78.11953],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.053423465762813, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_32de5b26e6fd6dae1dc80293eb79bc84.bindTooltip(
+                `<div>
+                     <b>Madurai</b><br>902 transactions<br>median ₹366<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e47147d952dd0380a25770b6414cbce4 = L.circleMarker(
+                [31.38011, 75.38105],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.046582502388278, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_e47147d952dd0380a25770b6414cbce4.bindTooltip(
+                `<div>
+                     <b>Kapurthala</b><br>896 transactions<br>median ₹300<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e86a1dedcc9acac2ccba9bbbd7194f36 = L.circleMarker(
+                [23.51583, 87.30801],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.045440117424924, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_e86a1dedcc9acac2ccba9bbbd7194f36.bindTooltip(
+                `<div>
+                     <b>Durgapur</b><br>895 transactions<br>median ₹625<br>total ₹0.2 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fdbd5d968e54d692d0671aef91f538a1 = L.circleMarker(
+                [21.76287, 72.15331],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.042009127952062, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_fdbd5d968e54d692d0671aef91f538a1.bindTooltip(
+                `<div>
+                     <b>Bhavnagar</b><br>892 transactions<br>median ₹245<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_06dc3d543a395ab627fe701cc7364f6c = L.circleMarker(
+                [25.45887, 78.57994],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.032831512387309, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_06dc3d543a395ab627fe701cc7364f6c.bindTooltip(
+                `<div>
+                     <b>Jhansi</b><br>884 transactions<br>median ₹307<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1524ac4e1fd1dedb6efd4454197ffd70 = L.circleMarker(
+                [18.43915, 79.12856],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.030530627085865, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_1524ac4e1fd1dedb6efd4454197ffd70.bindTooltip(
+                `<div>
+                     <b>Karimnagar</b><br>882 transactions<br>median ₹300<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_87a6e909db97f2ce3e466934f1a4df07 = L.circleMarker(
+                [15.85212, 74.50447],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.010866808282889, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_87a6e909db97f2ce3e466934f1a4df07.bindTooltip(
+                `<div>
+                     <b>Belgaum</b><br>865 transactions<br>median ₹380<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d21493e499035d25e441c93bf157ec97 = L.circleMarker(
+                [28.6063, 76.6565],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.007376727304086, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_d21493e499035d25e441c93bf157ec97.bindTooltip(
+                `<div>
+                     <b>Jhajjar</b><br>862 transactions<br>median ₹240<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_11505b57283adc4290e5eb3cf3cd73ee = L.circleMarker(
+                [27.5035, 77.67215],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.994527515254091, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_11505b57283adc4290e5eb3cf3cd73ee.bindTooltip(
+                `<div>
+                     <b>Mathura</b><br>851 transactions<br>median ₹287<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0410c60cdbe11ae246af1cbe9ac468fe = L.circleMarker(
+                [22.22496, 84.86414],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.959055909306365, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_0410c60cdbe11ae246af1cbe9ac468fe.bindTooltip(
+                `<div>
+                     <b>Rourkela</b><br>821 transactions<br>median ₹300<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f8c55b5b3cf4487ea4fd98b76a532a48 = L.circleMarker(
+                [29.94791, 78.16025],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.942280809831583, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_f8c55b5b3cf4487ea4fd98b76a532a48.bindTooltip(
+                `<div>
+                     <b>Haridwar</b><br>807 transactions<br>median ₹250<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_82b3886537984a69f6f7cf76eaa1378b = L.circleMarker(
+                [27.32574, 88.61216],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.9253595593270045, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_82b3886537984a69f6f7cf76eaa1378b.bindTooltip(
+                `<div>
+                     <b>Gangtok</b><br>793 transactions<br>median ₹231<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ebdf43967274825f862ba8f2b08369d3 = L.circleMarker(
+                [28.99478, 77.01937],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.922930082574692, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_ebdf43967274825f862ba8f2b08369d3.bindTooltip(
+                `<div>
+                     <b>Sonepat</b><br>791 transactions<br>median ₹455<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_587c49c11c0521f6fe0f6a9f0d2369e7 = L.circleMarker(
+                [19.30023, 73.05881],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.921714192423038, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_587c49c11c0521f6fe0f6a9f0d2369e7.bindTooltip(
+                `<div>
+                     <b>Bhiwandi</b><br>790 transactions<br>median ₹251<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6d5020499fb84c58cffa73d65f24b7f7 = L.circleMarker(
+                [28.69287, 76.93555],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.916842919207988, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_6d5020499fb84c58cffa73d65f24b7f7.bindTooltip(
+                `<div>
+                     <b>Bahadurgarh</b><br>786 transactions<br>median ₹281<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_79a354cc0fea4d53f2e8202990479154 = L.circleMarker(
+                [30.90908, 77.10869],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.899695098001162, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_79a354cc0fea4d53f2e8202990479154.bindTooltip(
+                `<div>
+                     <b>Solan</b><br>772 transactions<br>median ₹350<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2180ce626d64e0cf5b7f60c026c63025 = L.circleMarker(
+                [27.15092, 78.39781],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.894767216553874, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_2180ce626d64e0cf5b7f60c026c63025.bindTooltip(
+                `<div>
+                     <b>Firozabad</b><br>768 transactions<br>median ₹200<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0a0cf0e07e7c473b68f03935dd801c0a = L.circleMarker(
+                [34.08565, 74.80555],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.883632347070965, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_0a0cf0e07e7c473b68f03935dd801c0a.bindTooltip(
+                `<div>
+                     <b>Srinagar</b><br>759 transactions<br>median ₹608<br>total ₹0.2 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_287ec9a853a253036d925a5be9520ac7 = L.circleMarker(
+                [16.96036, 82.23809],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.864926497820581, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_287ec9a853a253036d925a5be9520ac7.bindTooltip(
+                `<div>
+                     <b>East Godavari</b><br>744 transactions<br>median ₹254<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fccf4370b41fdaa3122fa56ad70f71d5 = L.circleMarker(
+                [13.14376, 79.90889],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.8599064981420455, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_fccf4370b41fdaa3122fa56ad70f71d5.bindTooltip(
+                `<div>
+                     <b>Tiruvallur</b><br>740 transactions<br>median ₹288<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2d3d0231cbfcc27d01546111efb6d40a = L.circleMarker(
+                [25.34707, 74.64081],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.85487291246292, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_2d3d0231cbfcc27d01546111efb6d40a.bindTooltip(
+                `<div>
+                     <b>Bhilwara</b><br>736 transactions<br>median ₹346<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d6f47058a8b091a566938dc115cd68e0 = L.circleMarker(
+                [16.18747, 81.13888],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.834600468663234, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_d6f47058a8b091a566938dc115cd68e0.bindTooltip(
+                `<div>
+                     <b>Krishna</b><br>720 transactions<br>median ₹254<br>total ₹0.0 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b0018ac38c0559998b8f8c1bb1002d0e = L.circleMarker(
+                [31.53723, 75.91269],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.824379773713439, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_b0018ac38c0559998b8f8c1bb1002d0e.bindTooltip(
+                `<div>
+                     <b>Hoshiarpur</b><br>712 transactions<br>median ₹282<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_86d3419a097c6522abd91eab4e7d2237 = L.circleMarker(
+                [11.86752, 75.35763],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.797273933325821, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_86d3419a097c6522abd91eab4e7d2237.bindTooltip(
+                `<div>
+                     <b>Kannur</b><br>691 transactions<br>median ₹411<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0a1e6b46a908af0657b292ea76ca3fcf = L.circleMarker(
+                [20.27241, 85.83385],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.794671073258636, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_0a1e6b46a908af0657b292ea76ca3fcf.bindTooltip(
+                `<div>
+                     <b>Bhubaneswar</b><br>689 transactions<br>median ₹677<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fa921e3ca0a30a74f1c3dcc842ece809 = L.circleMarker(
+                [29.21399, 78.95693],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.788147347295069, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_fa921e3ca0a30a74f1c3dcc842ece809.bindTooltip(
+                `<div>
+                     <b>Kashipur</b><br>684 transactions<br>median ₹300<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f1206b4001227732f2c7025453e01101 = L.circleMarker(
+                [18.04531, 78.26078],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.771073202665779, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_f1206b4001227732f2c7025453e01101.bindTooltip(
+                `<div>
+                     <b>Medak</b><br>671 transactions<br>median ₹216<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8b25a1ce80b43b9c89b85461b76fdd1c = L.circleMarker(
+                [29.31577, 76.31502],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.764462230722978, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_8b25a1ce80b43b9c89b85461b76fdd1c.bindTooltip(
+                `<div>
+                     <b>Jind</b><br>666 transactions<br>median ₹192<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ef3c2f3cb18f6fffaf1de2769b97b224 = L.circleMarker(
+                [29.80153, 76.39959],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.755165037218389, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_ef3c2f3cb18f6fffaf1de2769b97b224.bindTooltip(
+                `<div>
+                     <b>Kaithal</b><br>659 transactions<br>median ₹276<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_937d73483bd3fae03a9fc371bff85ea1 = L.circleMarker(
+                [19.80362, 72.75598],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.751165415528208, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_937d73483bd3fae03a9fc371bff85ea1.bindTooltip(
+                `<div>
+                     <b>Boisar</b><br>656 transactions<br>median ₹306<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1345ac9d47d27a18a17477d7c4315517 = L.circleMarker(
+                [21.20919, 81.4285],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.751165415528208, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_1345ac9d47d27a18a17477d7c4315517.bindTooltip(
+                `<div>
+                     <b>Bhilai</b><br>656 transactions<br>median ₹300<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8fe42e1b4641e5734ae56148d01188a2 = L.circleMarker(
+                [26.4521, 74.63867],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.744479001590208, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_8fe42e1b4641e5734ae56148d01188a2.bindTooltip(
+                `<div>
+                     <b>Ajmer</b><br>651 transactions<br>median ₹358<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7717a158074d7e8ca76e51cc07efbbf8 = L.circleMarker(
+                [18.11692, 83.41148],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.7310286929693985, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_7717a158074d7e8ca76e51cc07efbbf8.bindTooltip(
+                `<div>
+                     <b>Vizianagaram</b><br>641 transactions<br>median ₹390<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_01aecaa976fb5b8284af69ca07ba0b23 = L.circleMarker(
+                [28.40392, 77.85773],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.7310286929693985, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_01aecaa976fb5b8284af69ca07ba0b23.bindTooltip(
+                `<div>
+                     <b>Bulandshahr</b><br>641 transactions<br>median ₹200<br>total ₹0.0 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_abc4e1c79e0075ce405a486cdbfe7bc0 = L.circleMarker(
+                [21.00292, 75.56602],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.724264193889797, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_abc4e1c79e0075ce405a486cdbfe7bc0.bindTooltip(
+                `<div>
+                     <b>Jalgaon</b><br>636 transactions<br>median ₹306<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ba81b7dd31bc433e46c0d2225df32fce = L.circleMarker(
+                [19.2437, 73.13554],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.724264193889797, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_ba81b7dd31bc433e46c0d2225df32fce.bindTooltip(
+                `<div>
+                     <b>Kalyan</b><br>636 transactions<br>median ₹625<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9af6895a3f5bce1eb183ab0eab4a3bd2 = L.circleMarker(
+                [10.77319, 76.65366],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.718833427033609, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_9af6895a3f5bce1eb183ab0eab4a3bd2.bindTooltip(
+                `<div>
+                     <b>Palakkad</b><br>632 transactions<br>median ₹409<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_537aaede8af96459a49d0f9c63b0e492 = L.circleMarker(
+                [23.83605, 91.27939],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.7161115988381805, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_537aaede8af96459a49d0f9c63b0e492.bindTooltip(
+                `<div>
+                     <b>Agartala</b><br>630 transactions<br>median ₹607<br>total ₹0.2 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_97c94eba12d02c0c921e09581b11262b = L.circleMarker(
+                [25.9553, 80.14842],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.710654950369772, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_97c94eba12d02c0c921e09581b11262b.bindTooltip(
+                `<div>
+                     <b>Hamirpur</b><br>626 transactions<br>median ₹101<br>total ₹0.0 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_076747779216c8343097086a87eb18ac = L.circleMarker(
+                [30.47426, 74.5166],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.710654950369772, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_076747779216c8343097086a87eb18ac.bindTooltip(
+                `<div>
+                     <b>Muktsar</b><br>626 transactions<br>median ₹396<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2ee45f17e35f2329fff416d6b2f54aaf = L.circleMarker(
+                [21.89764, 83.3966],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.7038095649666065, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_2ee45f17e35f2329fff416d6b2f54aaf.bindTooltip(
+                `<div>
+                     <b>Raigarh</b><br>621 transactions<br>median ₹400<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a50e5fb31bbebf1b11b6da33207703fe = L.circleMarker(
+                [8.88113, 76.58469],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.694179558930404, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_a50e5fb31bbebf1b11b6da33207703fe.bindTooltip(
+                `<div>
+                     <b>Kollam</b><br>614 transactions<br>median ₹361<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2f5726f02abf176ad1beb2aba3c00289 = L.circleMarker(
+                [20.46497, 85.87927],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.685881486710772, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_2f5726f02abf176ad1beb2aba3c00289.bindTooltip(
+                `<div>
+                     <b>Cuttack</b><br>608 transactions<br>median ₹371<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_526606ee5e13fc412a73bba04f3d6dbf = L.circleMarker(
+                [11.3428, 77.72741],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.684494500472929, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_526606ee5e13fc412a73bba04f3d6dbf.bindTooltip(
+                `<div>
+                     <b>Erode</b><br>607 transactions<br>median ₹396<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4fd5b94644bb8593b07a14c1be5d9d5a = L.circleMarker(
+                [26.12259, 85.39055],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.678935097519023, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_4fd5b94644bb8593b07a14c1be5d9d5a.bindTooltip(
+                `<div>
+                     <b>Muzaffarpur</b><br>603 transactions<br>median ₹100<br>total ₹0.0 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4e7a8a895c70a4d008c7ba71af987479 = L.circleMarker(
+                [11.93381, 79.82979],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.676148481328562, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_4e7a8a895c70a4d008c7ba71af987479.bindTooltip(
+                `<div>
+                     <b>Pondicherry</b><br>601 transactions<br>median ₹618<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1f1760a35651b77f7eb76118cd5e569d = L.circleMarker(
+                [19.09457, 74.73843],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.667760696501915, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_1f1760a35651b77f7eb76118cd5e569d.bindTooltip(
+                `<div>
+                     <b>Ahmednagar</b><br>595 transactions<br>median ₹313<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_02507b58f854b18df79d6aad48c60354 = L.circleMarker(
+                [32.03933, 75.40318],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.645184214313775, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_02507b58f854b18df79d6aad48c60354.bindTooltip(
+                `<div>
+                     <b>Gurdaspur</b><br>579 transactions<br>median ₹186<br>total ₹0.0 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a55f32f011e83ea3dd5a787cdae05627 = L.circleMarker(
+                [11.24802, 75.7804],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.640916543793585, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_a55f32f011e83ea3dd5a787cdae05627.bindTooltip(
+                `<div>
+                     <b>Kozhikode</b><br>576 transactions<br>median ₹573<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b62dedc6efc183614c58e4c596e9aadf = L.circleMarker(
+                [22.05697, 78.93958],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.628046411408546, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_b62dedc6efc183614c58e4c596e9aadf.bindTooltip(
+                `<div>
+                     <b>Chhindwara</b><br>567 transactions<br>median ₹200<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_01dd2613c3b577b0578d9f7eb873924d = L.circleMarker(
+                [29.39743, 79.44686],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.622293579244495, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_01dd2613c3b577b0578d9f7eb873924d.bindTooltip(
+                `<div>
+                     <b>Nainital</b><br>563 transactions<br>median ₹200<br>total ₹0.0 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_68c0fb7835efa3f902547f63fc47fe8f = L.circleMarker(
+                [20.82318, 71.03795],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.622293579244495, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_68c0fb7835efa3f902547f63fc47fe8f.bindTooltip(
+                `<div>
+                     <b>Una</b><br>563 transactions<br>median ₹300<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c69e4e7e6c54b0cfa04a3894d9112db9 = L.circleMarker(
+                [28.79304, 76.13968],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.607821447223568, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_c69e4e7e6c54b0cfa04a3894d9112db9.bindTooltip(
+                `<div>
+                     <b>Bhiwani</b><br>553 transactions<br>median ₹250<br>total ₹0.0 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_637a89efe470bde8e92290f73cac5b6d = L.circleMarker(
+                [23.66934, 86.15161],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.601995988044215, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_637a89efe470bde8e92290f73cac5b6d.bindTooltip(
+                `<div>
+                     <b>Bokaro</b><br>549 transactions<br>median ₹295<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bc23de775ba9ef7774376b197ccc7f95 = L.circleMarker(
+                [23.25397, 69.66928],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.596149267852926, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_bc23de775ba9ef7774376b197ccc7f95.bindTooltip(
+                `<div>
+                     <b>Bhuj</b><br>545 transactions<br>median ₹299<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5943230a25a5a6d5ff3c98f61fe89111 = L.circleMarker(
+                [27.03333, 88.26667],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.585865640429022, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_5943230a25a5a6d5ff3c98f61fe89111.bindTooltip(
+                `<div>
+                     <b>Darjeeling</b><br>538 transactions<br>median ₹260<br>total ₹0.0 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_81162a30078db22573e94058de8d4ffa = L.circleMarker(
+                [22.47292, 70.06673],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.57847917437654, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_81162a30078db22573e94058de8d4ffa.bindTooltip(
+                `<div>
+                     <b>Jamnagar</b><br>533 transactions<br>median ₹250<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e81ff0ad7f17d99c82d723931c9e4e59 = L.circleMarker(
+                [25.77276, 73.32335],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.560609022982199, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_e81ff0ad7f17d99c82d723931c9e4e59.bindTooltip(
+                `<div>
+                     <b>Pali</b><br>521 transactions<br>median ₹300<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7770f17b8a7e1119be8c97bd18b874a7 = L.circleMarker(
+                [15.34776, 75.13378],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.560609022982199, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_7770f17b8a7e1119be8c97bd18b874a7.bindTooltip(
+                `<div>
+                     <b>Hubli</b><br>521 transactions<br>median ₹450<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_cb87215a297a06029bdf40b0b4eaed5e = L.circleMarker(
+                [11.11541, 77.35456],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.556109420086424, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_cb87215a297a06029bdf40b0b4eaed5e.bindTooltip(
+                `<div>
+                     <b>Tirupur</b><br>518 transactions<br>median ₹390<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9362b6a3ecf53d7f1bce1568e4ca3c1b = L.circleMarker(
+                [9.26667, 76.78333],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.556109420086424, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_9362b6a3ecf53d7f1bce1568e4ca3c1b.bindTooltip(
+                `<div>
+                     <b>Pathanamthitta</b><br>518 transactions<br>median ₹240<br>total ₹0.0 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fe0b23dac6c5017c77724f73b0fbfbd9 = L.circleMarker(
+                [18.2989, 83.89751],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.553102442551856, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_fe0b23dac6c5017c77724f73b0fbfbd9.bindTooltip(
+                `<div>
+                     <b>Srikakulam</b><br>516 transactions<br>median ₹200<br>total ₹0.0 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_45b342fa119651a16c5337cc3a52ce76 = L.circleMarker(
+                [23.18239, 75.77643],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.548581028467284, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_45b342fa119651a16c5337cc3a52ce76.bindTooltip(
+                `<div>
+                     <b>Ujjain</b><br>513 transactions<br>median ₹300<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6bcb469ca13a580ec21bd53c92118e6a = L.circleMarker(
+                [23.08333, 70.13333],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5242403222456335, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_6bcb469ca13a580ec21bd53c92118e6a.bindTooltip(
+                `<div>
+                     <b>Gandhidham</b><br>497 transactions<br>median ₹200<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e3e9ca98bb083c6ad80b1fe2b27e6739 = L.circleMarker(
+                [21.69482, 72.9805],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5242403222456335, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_e3e9ca98bb083c6ad80b1fe2b27e6739.bindTooltip(
+                `<div>
+                     <b>Bharuch</b><br>497 transactions<br>median ₹292<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_107ecfa2f86680ceea03cda2373ebcba = L.circleMarker(
+                [16.71311, 81.10437],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.52117034869153, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_107ecfa2f86680ceea03cda2373ebcba.bindTooltip(
+                `<div>
+                     <b>West Godavari</b><br>495 transactions<br>median ₹211<br>total ₹0.0 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1ebabf4ae815a06495393163fad44f26 = L.circleMarker(
+                [13.63551, 79.41989],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.519633036172788, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_1ebabf4ae815a06495393163fad44f26.bindTooltip(
+                `<div>
+                     <b>Tirupati</b><br>494 transactions<br>median ₹590<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_dee1f77ffa6e38e9414ac62fb036b00e = L.circleMarker(
+                [11.93975, 79.49244],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5180941668806796, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_dee1f77ffa6e38e9414ac62fb036b00e.bindTooltip(
+                `<div>
+                     <b>Villupuram</b><br>493 transactions<br>median ₹200<br>total ₹0.0 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_eff9d5e0538e99b03cbbd16e201c7cd1 = L.circleMarker(
+                [13.33467, 74.74617],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5150117389960975, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_eff9d5e0538e99b03cbbd16e201c7cd1.bindTooltip(
+                `<div>
+                     <b>Udupi</b><br>491 transactions<br>median ₹403<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e619bfcbc2d5bbf8e770331f8b7190c4 = L.circleMarker(
+                [18.98878, 73.11013],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.507278091044604, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_e619bfcbc2d5bbf8e770331f8b7190c4.bindTooltip(
+                `<div>
+                     <b>Panvel</b><br>486 transactions<br>median ₹384<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ef74c94310cbda83d39dea0f73371366 = L.circleMarker(
+                [22.55251, 72.9552],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.50572659491439, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_ef74c94310cbda83d39dea0f73371366.bindTooltip(
+                `<div>
+                     <b>Anand</b><br>485 transactions<br>median ₹500<br>total ₹0.2 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_99744047c534fea6b2acd98f88dd5a95 = L.circleMarker(
+                [30.92574, 74.61311],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.502618796771596, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_99744047c534fea6b2acd98f88dd5a95.bindTooltip(
+                `<div>
+                     <b>Ferozepur</b><br>483 transactions<br>median ₹500<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_eb335ddaf433ac55ea8f29d06103618c = L.circleMarker(
+                [15.82887, 78.03602],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.499504557575653, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_eb335ddaf433ac55ea8f29d06103618c.bindTooltip(
+                `<div>
+                     <b>Kurnool</b><br>481 transactions<br>median ₹291<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_524a9536fc5050620ad3edc651193619 = L.circleMarker(
+                [24.82733, 92.79787],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.490122789412557, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_524a9536fc5050620ad3edc651193619.bindTooltip(
+                `<div>
+                     <b>Silchar</b><br>475 transactions<br>median ₹300<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6bd56777287f134bc38ff4cc31f7e52d = L.circleMarker(
+                [17.05439, 79.26707],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.4854096849673875, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_6bd56777287f134bc38ff4cc31f7e52d.bindTooltip(
+                `<div>
+                     <b>Nalgonda</b><br>472 transactions<br>median ₹180<br>total ₹0.0 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0e164ebbbb6f34b8c139e8f198a42f50 = L.circleMarker(
+                [17.24767, 80.14368],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.455205585164462, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_0e164ebbbb6f34b8c139e8f198a42f50.bindTooltip(
+                `<div>
+                     <b>Khammam</b><br>453 transactions<br>median ₹200<br>total ₹0.0 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_30ec4ef0f349bc576bf0e9582e220542 = L.circleMarker(
+                [29.373, 78.13636],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.448766590811479, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_30ec4ef0f349bc576bf0e9582e220542.bindTooltip(
+                `<div>
+                     <b>Bijnor</b><br>449 transactions<br>median ₹190<br>total ₹0.0 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_32c6e17de199016f334918528e354670 = L.circleMarker(
+                [31.71194, 76.93273],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.4406773785614195, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_32c6e17de199016f334918528e354670.bindTooltip(
+                `<div>
+                     <b>Mandi</b><br>444 transactions<br>median ₹110<br>total ₹0.0 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b686a7cd0f315a463c09c162bb0d91aa = L.circleMarker(
+                [30.81383, 75.16878],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.439054079591181, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_b686a7cd0f315a463c09c162bb0d91aa.bindTooltip(
+                `<div>
+                     <b>Moga</b><br>443 transactions<br>median ₹480<br>total ₹0.2 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_dfaca006901cc3ddb0baa74193d85ecb = L.circleMarker(
+                [14.67784, 77.60813],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.437428947418772, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_dfaca006901cc3ddb0baa74193d85ecb.bindTooltip(
+                `<div>
+                     <b>Anantapur</b><br>442 transactions<br>median ₹250<br>total ₹0.0 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_901ba31f60b2ebca8c4ab20240abc77e = L.circleMarker(
+                [18.67154, 78.0988],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.435801975819388, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_901ba31f60b2ebca8c4ab20240abc77e.bindTooltip(
+                `<div>
+                     <b>Nizamabad</b><br>441 transactions<br>median ₹237<br>total ₹0.0 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b87879b7e2770cf401edfc75f26499df = L.circleMarker(
+                [9.49004, 76.3264],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.434173158532914, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_b87879b7e2770cf401edfc75f26499df.bindTooltip(
+                `<div>
+                     <b>Alappuzha</b><br>440 transactions<br>median ₹440<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7e8872a0e0f6be08382a2e5af2572182 = L.circleMarker(
+                [8.72742, 77.6838],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.430909961680017, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_7e8872a0e0f6be08382a2e5af2572182.bindTooltip(
+                `<div>
+                     <b>Tirunelveli</b><br>438 transactions<br>median ₹315<br>total ₹0.0 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_45f4ebb8a596b0700d152b288b6d1ac8 = L.circleMarker(
+                [11.75617, 79.76693],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.429275569414284, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_45f4ebb8a596b0700d152b288b6d1ac8.bindTooltip(
+                `<div>
+                     <b>Cuddalore</b><br>437 transactions<br>median ₹164<br>total ₹0.0 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_01764f3d6e03700da6d54bfd402f0dc0 = L.circleMarker(
+                [29.51525, 75.45554],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.4276393060622645, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_01764f3d6e03700da6d54bfd402f0dc0.bindTooltip(
+                `<div>
+                     <b>Fatehabad</b><br>436 transactions<br>median ₹248<br>total ₹0.0 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_09f97101bdce09dae8a79332ed529b01 = L.circleMarker(
+                [32.27484, 75.65287],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.421075412415405, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_09f97101bdce09dae8a79332ed529b01.bindTooltip(
+                `<div>
+                     <b>Pathankot</b><br>432 transactions<br>median ₹388<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_14d13015e3b2ea87d7867df2ae4a7023 = L.circleMarker(
+                [30.47856, 76.59284],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.419429696272778, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_14d13015e3b2ea87d7867df2ae4a7023.bindTooltip(
+                `<div>
+                     <b>Rajpura</b><br>431 transactions<br>median ₹351<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_86d7c7c3ba6245c6e457d35af34576b0 = L.circleMarker(
+                [19.67203, 78.5359],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.412827661896065, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_86d7c7c3ba6245c6e457d35af34576b0.bindTooltip(
+                `<div>
+                     <b>Adilabad</b><br>427 transactions<br>median ₹215<br>total ₹0.0 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_dcc930c5144598e9d486798e3285691d = L.circleMarker(
+                [13.16667, 80.26667],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.411172327218798, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_dcc930c5144598e9d486798e3285691d.bindTooltip(
+                `<div>
+                     <b>Manali</b><br>426 transactions<br>median ₹550<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d380a7949eb969e47d3df9cc31507d57 = L.circleMarker(
+                [8.4855, 76.94924],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.396186001617577, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_d380a7949eb969e47d3df9cc31507d57.bindTooltip(
+                `<div>
+                     <b>Thiruvananthapuram</b><br>417 transactions<br>median ₹425<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4f84557791d8d5f2d9401cb3df831136 = L.circleMarker(
+                [30.96896, 76.52695],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.3928338095019495, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_4f84557791d8d5f2d9401cb3df831136.bindTooltip(
+                `<div>
+                     <b>Rupnagar</b><br>415 transactions<br>median ₹320<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e082c75e1e888bd3c1f509425f6c04b6 = L.circleMarker(
+                [23.68333, 86.98333],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.3844178181960825, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_e082c75e1e888bd3c1f509425f6c04b6.bindTooltip(
+                `<div>
+                     <b>Asansol</b><br>410 transactions<br>median ₹618<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9a09e002868e99c3f147662291ce32bb = L.circleMarker(
+                [17.00517, 81.77784],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.372548738502471, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_9a09e002868e99c3f147662291ce32bb.bindTooltip(
+                `<div>
+                     <b>Rajahmundry</b><br>403 transactions<br>median ₹653<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_327edb434497aa82d6d4ba8205d9b21e = L.circleMarker(
+                [19.21667, 73.15],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.364007593091699, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_327edb434497aa82d6d4ba8205d9b21e.bindTooltip(
+                `<div>
+                     <b>Ulhasnagar</b><br>398 transactions<br>median ₹424<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7128d844b0c40bcb1f344de5688e91d7 = L.circleMarker(
+                [15.49574, 73.82624],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.364007593091699, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_7128d844b0c40bcb1f344de5688e91d7.bindTooltip(
+                `<div>
+                     <b>Panaji</b><br>398 transactions<br>median ₹686<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ffc9f9b9db1e3b5cac2dc934808ba7f5 = L.circleMarker(
+                [24.80805, 93.9442],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.35885713696476, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_ffc9f9b9db1e3b5cac2dc934808ba7f5.bindTooltip(
+                `<div>
+                     <b>Imphal</b><br>395 transactions<br>median ₹200<br>total ₹0.0 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_86b2d12a9e469f08705fd0b84cb50a06 = L.circleMarker(
+                [30.95783, 76.79136],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.355412626641385, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_86b2d12a9e469f08705fd0b84cb50a06.bindTooltip(
+                `<div>
+                     <b>Baddi</b><br>393 transactions<br>median ₹500<br>total ₹0.0 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_919b65834ad35b9b833c37e1342cd6e7 = L.circleMarker(
+                [28.01762, 73.31495],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.355412626641385, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_919b65834ad35b9b833c37e1342cd6e7.bindTooltip(
+                `<div>
+                     <b>Bikaner</b><br>393 transactions<br>median ₹470<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f7c1053e73b2dd1f8d8e75b462ef3a9e = L.circleMarker(
+                [22.29941, 73.20812],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.355412626641385, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_f7c1053e73b2dd1f8d8e75b462ef3a9e.bindTooltip(
+                `<div>
+                     <b>Baroda</b><br>393 transactions<br>median ₹600<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e32176c47d9a6ccd55ac8d6bfc4942fc = L.circleMarker(
+                [19.79825, 85.82494],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.3536870847239095, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_e32176c47d9a6ccd55ac8d6bfc4942fc.bindTooltip(
+                `<div>
+                     <b>Puri</b><br>392 transactions<br>median ₹500<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d33ac20f5f9d556273c2cfa612f913d6 = L.circleMarker(
+                [30.70547, 76.22196],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.341546148134398, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_d33ac20f5f9d556273c2cfa612f913d6.bindTooltip(
+                `<div>
+                     <b>Khanna</b><br>385 transactions<br>median ₹400<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6a4967f56ccdebcc95b1550a629622b4 = L.circleMarker(
+                [26.63333, 92.8],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.325773012841564, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_6a4967f56ccdebcc95b1550a629622b4.bindTooltip(
+                `<div>
+                     <b>Tezpur</b><br>376 transactions<br>median ₹399<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_36669a0d3adc35fa217b706d07f87e63 = L.circleMarker(
+                [24.79686, 85.00385],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.322242319455036, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_36669a0d3adc35fa217b706d07f87e63.bindTooltip(
+                `<div>
+                     <b>Gaya</b><br>374 transactions<br>median ₹366<br>total ₹0.0 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_245820af865ead9bab5919ff113047bc = L.circleMarker(
+                [25.92058, 81.99629],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.318702173023412, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_245820af865ead9bab5919ff113047bc.bindTooltip(
+                `<div>
+                     <b>Pratapgarh</b><br>372 transactions<br>median ₹377<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b3b3a5cca751a045f688061d863b8894 = L.circleMarker(
+                [29.15394, 75.72294],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.316928531100335, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_b3b3a5cca751a045f688061d863b8894.bindTooltip(
+                `<div>
+                     <b>Hisar</b><br>371 transactions<br>median ₹200<br>total ₹0.0 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_248f6e608b8d6340949b44af9c58bd02 = L.circleMarker(
+                [26.06832, 83.18358],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.299058930503255, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_248f6e608b8d6340949b44af9c58bd02.bindTooltip(
+                `<div>
+                     <b>Azamgarh</b><br>361 transactions<br>median ₹150<br>total ₹0.0 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ce018ed087be9541f54313238168f82b = L.circleMarker(
+                [29.47091, 77.70332],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.290031309452352, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_ce018ed087be9541f54313238168f82b.bindTooltip(
+                `<div>
+                     <b>Muzaffarnagar</b><br>356 transactions<br>median ₹300<br>total ₹0.0 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_aabf8651634646d4e61bcd8f036902e6 = L.circleMarker(
+                [30.43666, 77.62462],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.288218193574663, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_aabf8651634646d4e61bcd8f036902e6.bindTooltip(
+                `<div>
+                     <b>Paonta Sahib</b><br>355 transactions<br>median ₹135<br>total ₹0.0 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_91fe83cfbdf1fe877d117f2334acc737 = L.circleMarker(
+                [20.61013, 72.93428],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.284584284519939, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_91fe83cfbdf1fe877d117f2334acc737.bindTooltip(
+                `<div>
+                     <b>Valsad</b><br>353 transactions<br>median ₹330<br>total ₹0.0 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2a5ffeb810fd9a07b2ff2a3bc7293617 = L.circleMarker(
+                [30.24506, 75.84488],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.284584284519939, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_2a5ffeb810fd9a07b2ff2a3bc7293617.bindTooltip(
+                `<div>
+                     <b>Sangrur</b><br>353 transactions<br>median ₹300<br>total ₹0.0 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_dd7b6c689a259044b16f51efe78da986 = L.circleMarker(
+                [20.41431, 72.83236],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.275454216537265, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_dd7b6c689a259044b16f51efe78da986.bindTooltip(
+                `<div>
+                     <b>Daman</b><br>348 transactions<br>median ₹224<br>total ₹0.0 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_04b2472683cec5493fb10162418531ac = L.circleMarker(
+                [27.88165, 79.90918],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.271783837081414, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_04b2472683cec5493fb10162418531ac.bindTooltip(
+                `<div>
+                     <b>Shahjahanpur</b><br>346 transactions<br>median ₹296<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a90ca1a856a8139f29cc18c865efa55a = L.circleMarker(
+                [11.04199, 76.08154],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.262561207509803, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_a90ca1a856a8139f29cc18c865efa55a.bindTooltip(
+                `<div>
+                     <b>Malappuram</b><br>341 transactions<br>median ₹530<br>total ₹0.0 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_43e6a4648f7fb2f2a3f57ab4fc75144c = L.circleMarker(
+                [31.12586, 75.47508],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.262561207509803, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_43e6a4648f7fb2f2a3f57ab4fc75144c.bindTooltip(
+                `<div>
+                     <b>Nakodar</b><br>341 transactions<br>median ₹295<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c5a40407a0262b3aaf8343d950462ca8 = L.circleMarker(
+                [13.14376, 79.90889],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.262561207509803, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_c5a40407a0262b3aaf8343d950462ca8.bindTooltip(
+                `<div>
+                     <b>Thiruvallur</b><br>341 transactions<br>median ₹314<br>total ₹0.0 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_140689b1edfbd1ebfe93bf20205e3b51 = L.circleMarker(
+                [10.78523, 79.13909],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.255134312440817, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_140689b1edfbd1ebfe93bf20205e3b51.bindTooltip(
+                `<div>
+                     <b>Thanjavur</b><br>337 transactions<br>median ₹254<br>total ₹0.0 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_eae9142724eaf32060435e89dae6f0a5 = L.circleMarker(
+                [30.37451, 75.5487],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.230687407845189, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_eae9142724eaf32060435e89dae6f0a5.bindTooltip(
+                `<div>
+                     <b>Barnala</b><br>324 transactions<br>median ₹202<br>total ₹0.0 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_466dce8e86f0fc93a7b7ae0c8b200bbe = L.circleMarker(
+                [28.20553, 76.79691],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.226883110001742, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_466dce8e86f0fc93a7b7ae0c8b200bbe.bindTooltip(
+                `<div>
+                     <b>Dharuhera</b><br>322 transactions<br>median ₹288<br>total ₹0.0 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_38910ca3cc814acb9dd6fc8f34ea6772 = L.circleMarker(
+                [25.74572, 71.39211],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.2211544416149005, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_38910ca3cc814acb9dd6fc8f34ea6772.bindTooltip(
+                `<div>
+                     <b>Barmer</b><br>319 transactions<br>median ₹284<br>total ₹0.1 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_536290520e6eb0ed7b1e56862b49a811 = L.circleMarker(
+                [30.96896, 76.52695],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.217320352271592, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_536290520e6eb0ed7b1e56862b49a811.bindTooltip(
+                `<div>
+                     <b>Ropar</b><br>317 transactions<br>median ₹521<br>total ₹0.0 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_79e140305e2910b42e4162fa40d65ea0 = L.circleMarker(
+                [26.25788, 82.07269],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.215398771985578, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_79e140305e2910b42e4162fa40d65ea0.bindTooltip(
+                `<div>
+                     <b>Sultanpur</b><br>316 transactions<br>median ₹100<br>total ₹0.0 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_370919b5f4b2107aa35e9228cfa7dc16 = L.circleMarker(
+                [19.69693, 72.76543],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.215398771985578, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_370919b5f4b2107aa35e9228cfa7dc16.bindTooltip(
+                `<div>
+                     <b>Palghar</b><br>316 transactions<br>median ₹402<br>total ₹0.0 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_580b89fe4ea8217bc1f15972e4e476f7 = L.circleMarker(
+                [21.19147, 81.27619],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.207681876365511, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_580b89fe4ea8217bc1f15972e4e476f7.bindTooltip(
+                `<div>
+                     <b>Durg</b><br>312 transactions<br>median ₹452<br>total ₹0.0 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b3d0f1becf359dbacd38df5e9f7e917d = L.circleMarker(
+                [32.92431, 75.13573],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.203804877993338, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_b3d0f1becf359dbacd38df5e9f7e917d.bindTooltip(
+                `<div>
+                     <b>Udhampur</b><br>310 transactions<br>median ₹500<br>total ₹0.0 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_dc2d21e8704af698a4847a6dfaf5f567 = L.circleMarker(
+                [23.40576, 88.49073],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.197965854667323, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_dc2d21e8704af698a4847a6dfaf5f567.bindTooltip(
+                `<div>
+                     <b>Krishnagiri</b><br>307 transactions<br>median ₹260<br>total ₹0.0 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c3813f9690413ef7793f3d28964fabc0 = L.circleMarker(
+                [12.22662, 79.07461],
+                {"bubblingMouseEvents": true, "color": "#2a78d6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a78d6", "fillOpacity": 0.45, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.188170384833715, "stroke": true, "weight": 1}
+            ).addTo(map_5c0f605971a71517c1b5c1848405ff7c);
+        
+    
+            circle_marker_c3813f9690413ef7793f3d28964fabc0.bindTooltip(
+                `<div>
+                     <b>Tiruvannamalai</b><br>302 transactions<br>median ₹174<br>total ₹0.0 crore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+</script>
+</html>

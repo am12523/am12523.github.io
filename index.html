@@ -75,7 +75,7 @@
       <div class="about-grid">
         <div class="about-text reveal">
           <h2>I like the problems that sit between statistics, engineering, and product.</h2>
-          <p>Over the last three years I've shipped fraud-detection models at <b>SAS</b>, audited 5M+ bank transactions at <b>EY</b>, and built the real-time data infrastructure behind a prediction-market platform at <b>Empire Sports Exchange</b> — from ETL pipelines on AWS to a live arbitrage engine.</p>
+          <p>Over the last three years I've shipped fraud-detection models at <b>SAS</b>, audited 5M+ bank transactions at <b>EY</b>, and built the real-time data infrastructure behind a prediction-market platform at <b>Empire Sports Exchange</b>, from ETL pipelines on AWS to an arbitrage engine.</p>
           <p>Outside of work I led the <b>NYU Data Science Review</b> as Chief Editor and represented ~8,000 students as a <b>CAS Senator</b>. I care about analysis that's rigorous <i>and</i> readable.</p>
         </div>
         <aside class="about-side reveal d2">
@@ -156,42 +156,99 @@
       </div>
 
       <div class="proj-grid">
-        <a class="proj reveal" href="https://github.com/am12523?tab=repositories" target="_blank" rel="noopener">
-          <div class="proj-top"><span class="proj-num">P·01</span><span class="proj-arrow">↗</span></div>
-          <h3>Cross-Exchange Arbitrage Engine</h3>
-          <p>Real-time detection engine integrating Kalshi, Pinnacle &amp; Polymarket APIs to surface pricing inefficiencies across prediction markets — used to uncover and optimize live trading opportunities.</p>
-          <p class="proj-tags">Python · REST APIs · Real-time data</p>
-        </a>
-        <a class="proj reveal d2" href="https://github.com/am12523?tab=repositories" target="_blank" rel="noopener">
-          <div class="proj-top"><span class="proj-num">P·02</span><span class="proj-arrow">↗</span></div>
-          <h3>Automated Paper-Trading Bot</h3>
-          <p>Bot managing $100K in simulated capital across 10+ NFL prediction markets, with real-time order reconciliation and Kelly-criterion position sizing to improve simulated liquidity.</p>
-          <p class="proj-tags">Python · Quant · Order management</p>
-        </a>
-        <a class="proj reveal" href="https://github.com/am12523?tab=repositories" target="_blank" rel="noopener">
-          <div class="proj-top"><span class="proj-num">P·03</span><span class="proj-arrow">↗</span></div>
-          <h3>Real-Time Sports News ETL + F1 Telemetry</h3>
-          <p>End-to-end pipeline on AWS EC2 with Docker: ingestion, processing &amp; summarization across 5+ sports with &lt;30s latency — plus a live F1 telemetry dashboard and geospatial driver tracking in Streamlit.</p>
-          <p class="proj-tags">AWS · Docker · Streamlit · LLM summarization</p>
-        </a>
-        <a class="proj reveal d2" href="https://github.com/am12523?tab=repositories" target="_blank" rel="noopener">
-          <div class="proj-top"><span class="proj-num">P·04</span><span class="proj-arrow">↗</span></div>
-          <h3>Bank Transaction Anomaly Analysis</h3>
-          <p>Unsupervised clustering (K-Means, DBSCAN) and statistical outlier detection on large-scale transaction data, producing actionable segmentation and audit-risk reports.</p>
-          <p class="proj-tags">scikit-learn · Clustering · Anomaly detection</p>
-        </a>
-        <a class="proj reveal" href="https://github.com/am12523?tab=repositories" target="_blank" rel="noopener">
-          <div class="proj-top"><span class="proj-num">P·05</span><span class="proj-arrow">↗</span></div>
-          <h3>Loan Approval Prediction</h3>
-          <p>Classification model predicting loan-approval outcomes with feature engineering, cross-validation, and model selection across KNN and regression baselines.</p>
-          <p class="proj-tags">scikit-learn · Classification · Feature engineering</p>
-        </a>
-        <a class="proj reveal d2" href="https://github.com/am12523?tab=repositories" target="_blank" rel="noopener">
-          <div class="proj-top"><span class="proj-num">P·06</span><span class="proj-arrow">↗</span></div>
-          <h3>World Bank Financial Inclusion</h3>
-          <p>Analysis of global financial-inclusion indicators in Python &amp; R — visualizations revealing wealth-inequality trends to support policy implementation.</p>
-          <p class="proj-tags">Python · R · Data viz · Policy</p>
-        </a>
+        <article class="proj reveal">
+          <div class="proj-top"><span class="proj-num">P·01</span></div>
+          <h3>OfficeSpeak</h3>
+          <p>Rewrites a blunt message for work and shows what it changed and why. Readability and jargon scores are computed with formulas, so the model never grades itself on those.</p>
+          <p class="proj-tags">FastAPI · React · Postgres · Gemini · Docker</p>
+          <div class="proj-links">
+            <a href="https://officespeak.onrender.com/" target="_blank" rel="noopener">Open the app ↗</a>
+            <a href="https://github.com/am12523/officespeak" target="_blank" rel="noopener">Code ↗</a>
+          </div>
+        </article>
+        <article class="proj reveal d2">
+          <div class="proj-top"><span class="proj-num">P·02</span></div>
+          <h3>HeadlineIQ</h3>
+          <p>Picks the better of two headlines and says whether an A/B test is worth running. Built on 25,468 real headline tests. Right 63.6% of the time, where noise in the clicks caps any model near 81%.</p>
+          <p class="proj-tags">DistilBERT · scikit-learn · Simulation · Streamlit</p>
+          <div class="proj-links">
+            <a href="https://headlineiq-242a.streamlit.app/" target="_blank" rel="noopener">Open the app ↗</a>
+            <a href="https://github.com/am12523/headlineiq" target="_blank" rel="noopener">Code ↗</a>
+          </div>
+        </article>
+        <article class="proj reveal">
+          <div class="proj-top"><span class="proj-num">P·03</span></div>
+          <h3>Kidney Exchange</h3>
+          <p>Integer programs that decide which patient and donor pairs should swap kidneys. Pools of 512 pairs solve to proven optimality in about 6 seconds.</p>
+          <p class="proj-tags">Integer programming · Gurobi · HiGHS · Python</p>
+          <div class="proj-links">
+            <a href="https://am12523.github.io/kidney-exchange/" target="_blank" rel="noopener">Demo ↗</a>
+            <a href="https://github.com/am12523/kidney-exchange" target="_blank" rel="noopener">Code ↗</a>
+          </div>
+        </article>
+        <article class="proj reveal d2">
+          <div class="proj-top"><span class="proj-num">P·04</span></div>
+          <h3>911 Call Priority</h3>
+          <p>Predicts how urgent a police call is from what is known when it comes in. 24th of 141 teams on the public leaderboard, with a separate model for a class that is 0.2% of calls.</p>
+          <p class="proj-tags">LightGBM · Rare classes · 386K calls</p>
+          <div class="proj-links">
+            <a href="https://github.com/am12523/tempe-911-priority" target="_blank" rel="noopener">Code ↗</a>
+          </div>
+        </article>
+        <article class="proj reveal">
+          <div class="proj-top"><span class="proj-num">P·05</span></div>
+          <h3>Vintage Store Database</h3>
+          <p>A 31-table design for a shop where every item is one of a kind, with SQL that ranks which customers to message and which items to turn down.</p>
+          <p class="proj-tags">MySQL · Data modeling · Window functions</p>
+          <div class="proj-links">
+            <a href="https://am12523.github.io/vintage-store-db/" target="_blank" rel="noopener">Query it live ↗</a>
+            <a href="https://github.com/am12523/vintage-store-db" target="_blank" rel="noopener">Code ↗</a>
+          </div>
+        </article>
+        <article class="proj reveal d2">
+          <div class="proj-top"><span class="proj-num">P·06</span></div>
+          <h3>Gift Concierge</h3>
+          <p>Reads one sentence about who you are shopping for, filters real products by budget and delivery date, ranks them, and remembers past gifts.</p>
+          <p class="proj-tags">Ranking · TypeScript · Python</p>
+          <div class="proj-links">
+            <a href="https://am12523.github.io/gift-concierge/" target="_blank" rel="noopener">Demo ↗</a>
+            <a href="https://github.com/am12523/gift-concierge" target="_blank" rel="noopener">Code ↗</a>
+          </div>
+        </article>
+        <article class="proj reveal">
+          <div class="proj-top"><span class="proj-num">P·07</span></div>
+          <h3>What Is This Emoji Doing?</h3>
+          <p>An audit of 1,530 emoji labels that two annotators barely agreed on. One annotator’s labels had slipped down a row, and nobody had noticed.</p>
+          <p class="proj-tags">NLP · Annotation quality · Cohen’s kappa</p>
+          <div class="proj-links">
+            <a href="https://am12523.github.io/emoji-label-nlp/" target="_blank" rel="noopener">Demo ↗</a>
+            <a href="https://github.com/am12523/emoji-label-nlp" target="_blank" rel="noopener">Code ↗</a>
+          </div>
+        </article>
+        <article class="proj reveal d2">
+          <div class="proj-top"><span class="proj-num">P·08</span></div>
+          <h3>Bank Transactions</h3>
+          <p>Clustering on 1,048,567 transactions. My first clusters turned out to be the calendar and a missing-value code, so I rebuilt them.</p>
+          <p class="proj-tags">Clustering · Data quality · Geospatial</p>
+          <div class="proj-links">
+            <a href="https://am12523.github.io/EY_Internship_Bank_Transactions_Dataset/" target="_blank" rel="noopener">City map ↗</a>
+            <a href="https://github.com/am12523/EY_Internship_Bank_Transactions_Dataset" target="_blank" rel="noopener">Code ↗</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="more reveal">
+        <p class="mini-label">More</p>
+        <ul class="more-list">
+          <li><a href="https://github.com/am12523/loan_approval_project" target="_blank" rel="noopener">Loan Approval Prediction ↗</a><span>a depth-3 tree that finds the rule behind 99% of decisions</span></li>
+          <li><a href="https://github.com/am12523/Peer_Group_Analysis" target="_blank" rel="noopener">Peer Group Analysis ↗</a><span>flags records that are odd for their own group</span></li>
+          <li><a href="https://github.com/am12523/Professor_Effectiveness_Assessment" target="_blank" rel="noopener">RateMyProfessors ↗</a><span>which rating gaps are big, and which are only significant</span></li>
+          <li><a href="https://github.com/am12523/Analysis_of_FIFA22_dataset_using_python" target="_blank" rel="noopener">FIFA 22 Ratings and Wages ↗</a><span>what a rating point is worth, by position and league</span></li>
+          <li><a href="https://github.com/am12523/Huffman_Encoder" target="_blank" rel="noopener">Huffman Coding ↗</a><span>a file compressor in Java, with a step-by-step demo</span></li>
+          <li><a href="https://github.com/am12523/Racing_Car_Game" target="_blank" rel="noopener">Lane Dodger ↗</a><span>my first Java game, now playable in the browser</span></li>
+          <li><b>World Bank Financial Inclusion</b><span>global indicators in Python and R</span></li>
+          <li><b>Cross-exchange arbitrage, paper-trading bot, sports news ETL and F1 dashboard</b><span>built at Empire Sports Exchange, so the code is private</span></li>
+        </ul>
       </div>
     </div>
   </section>
@@ -231,7 +288,7 @@
             </div>
           </div>
           <canvas id="chartCanvas" height="300" role="img" aria-label="Interactive bar chart"></canvas>
-          <p class="chart-note">Drawn with raw canvas, no chart library — a data portfolio should draw its own charts.</p>
+          <p class="chart-note">Drawn on a canvas element, with no chart library.</p>
         </div>
       </div>
     </div>
@@ -244,7 +301,7 @@
       <div class="writing-grid">
         <div class="reveal">
           <h2 class="section-title">I also write about data.</h2>
-          <p class="writing-lede">6+ published articles on data science tutorials, research analysis, economic policy and global financial trends — plus three years editing other people's work as Chief Editor of the NYU Data Science Review, where our team grew viewership by 40%.</p>
+          <p class="writing-lede">6+ published articles on data science tutorials, research analysis, economic policy and global financial trends, plus three years editing other people's work as Chief Editor of the NYU Data Science Review, where our team grew viewership by 40%.</p>
           <p class="writing-topics">Topics: the blue economy &amp; small-island states · global wealth diversity · gender-rights policy · D-Tale tutorials · CSR frameworks</p>
         </div>
         <div class="writing-links reveal d2">
@@ -281,7 +338,7 @@
     <footer class="footer">
       <div class="container footer-inner">
         <span>© 2026 Ananya Mittal</span>
-        <span class="footer-note">Designed &amp; hand-coded — no templates</span>
+        <span class="footer-note">Plain HTML, CSS and JavaScript</span>
         <a href="#top">Back to top ↑</a>
       </div>
     </footer>
