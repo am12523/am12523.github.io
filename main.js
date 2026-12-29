@@ -2,7 +2,7 @@ import { h, mark, bubble, pickOne, button, plural } from "./demos/lib/ui.js";
 
 const $ = id => document.getElementById(id);
 const questions = [...document.querySelectorAll(".q")].map((el, i) => ({
-  el, n: i + 1, title: el.querySelector("h3").lastChild.textContent, options: [...el.querySelectorAll(".opt")],
+  el, n: i + 1, title: el.querySelector("h3").lastChild.textContent.trim(), options: [...el.querySelectorAll(".opt")],
   right: el.dataset.right === undefined ? null : +el.dataset.right, picked: null, shown: false,
 }));
 

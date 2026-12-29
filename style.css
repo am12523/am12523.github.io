@@ -120,7 +120,7 @@ button { cursor: pointer; }
 .q { padding: clamp(36px, 5vw, 60px) 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 26px clamp(28px, 4vw, 56px); }
 .q + .q { border-top: 1.5px solid var(--ink); }
 .q h3 { position: relative; }
-.num { color: var(--ink); margin-right: .4em; }
+.num { color: var(--ink); margin-right: .2em; }
 .q-line { font-weight: 600; font-size: 19px; line-height: 1.4; margin: 10px 0 10px; }
 .q-meta { color: var(--soft); font-size: 15.5px; margin-top: 10px; }
 .q-links { display: flex; flex-wrap: wrap; gap: 2px 20px; margin-top: 6px; font-weight: 600; font-size: 16px; }
