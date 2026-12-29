@@ -30,7 +30,12 @@ export function step(g, dt, steer, random = Math.random) {
   if (g.over) return g;
   const speed = speedAt(g.distance);
   g.distance += speed * dt;
-  g.x = Math.max(4, Math.min(ROAD.width - CAR.width - 4, g.x + steer * 330 * dt));
+  if (steer) g.x += steer * 330 * dt;
+  else {                                                  // let go and the car settles into its lane, so nobody can wait on a lane line
+    const gap = laneX(Math.min(ROAD.lanes - 1, Math.floor((g.x + CAR.width / 2) / LANE))) - g.x;
+    g.x += Math.sign(gap) * Math.min(Math.abs(gap), 110 * dt);
+  }
+  g.x = Math.max(4, Math.min(ROAD.width - CAR.width - 4, g.x));
   for (const o of g.others) o.y += speed * o.pace * dt;
   const before = g.others.length;
   g.others = g.others.filter(o => o.y < ROAD.height);

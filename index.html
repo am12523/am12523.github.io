@@ -1,351 +1,517 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Ananya Mittal — Data Scientist</title>
-<meta name="description" content="Ananya Mittal — data scientist. ML systems, real-time data pipelines, and analytics. NYU Economics & CS → UC Berkeley Master of Analytics." />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="style.css" />
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230F0F0D'/><circle cx='16' cy='16' r='6' fill='%232B4FD8'/></svg>" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ananya Mittal, data scientist</title>
+<meta name="description" content="Seventeen data projects you can try on the page: headline tests, kidney exchange, 911 calls and more. Ananya Mittal, Master of Analytics student at UC Berkeley.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://am12523.github.io/">
+<meta property="og:title" content="Ananya Mittal, data scientist">
+<meta property="og:description" content="You usually ask the questions. Here are seventeen of mine.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://am12523.github.io/">
+<meta property="og:image" content="https://am12523.github.io/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='white'/><ellipse cx='16' cy='16' rx='14' ry='10' fill='none' stroke='%2314774d' stroke-width='2.5'/><ellipse cx='16' cy='16' rx='10' ry='6.5' fill='%232e3136'/></svg>">
+<link rel="preload" href="fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="main.js"></script>
+<noscript><style>.why[hidden]{display:block}.sheet,.demo,.role,.try-name,.finish{display:none!important}</style></noscript>
 </head>
 <body>
+<a class="skip" href="#main">Skip to the questions</a>
 
-<canvas id="dots" aria-hidden="true"></canvas>
-
-<!-- ═══ NAV ═══ -->
-<header class="nav" id="nav">
-  <div class="nav-inner">
-    <a class="nav-brand" href="#top">AM<span class="nav-dot">●</span><span class="nav-name">Ananya Mittal</span></a>
-    <nav class="nav-links" id="navLinks" aria-label="Sections">
-      <a href="#about">About</a>
-      <a href="#experience">Experience</a>
-      <a href="#projects">Projects</a>
-      <a href="#skills">Skills</a>
-      <a href="#writing">Writing</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <div class="nav-right">
-      <a class="btn btn-ink btn-sm" href="resume.pdf" target="_blank" rel="noopener">Resume</a>
-      <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
-    </div>
-  </div>
+<header class="top">
+  <a class="brand" href="#top">Ananya Mittal</a>
+  <nav aria-label="Sections">
+    <a href="#main">Questions</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#writing">Writing</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a class="resume" href="resume.pdf">Résumé</a>
 </header>
 
 <main id="top">
-
-  <!-- ═══ HERO ═══ -->
   <section class="hero">
-    <div class="container">
-      <p class="eyebrow reveal"><span class="pulse"></span>Open to data science &amp; analytics roles — 2026</p>
-      <h1 class="hero-title">
-        <span class="reveal d1">Ananya</span>
-        <span class="reveal d2">Mittal<span class="accent-dot">.</span></span>
-      </h1>
-      <p class="hero-sub reveal d3">Data scientist building <em>ML systems, real-time pipelines &amp; analytics</em> that turn messy data into decisions. Economics &amp; CS at NYU → Master of Analytics at UC Berkeley.</p>
-      <div class="hero-ctas reveal d4">
-        <a class="btn btn-ink" href="#projects">View projects<span class="btn-arrow">↓</span></a>
-        <a class="btn" href="#contact">Get in touch</a>
-      </div>
+    <div class="hero-text">
+      <h1>You usually ask the questions. Here are seventeen of mine.</h1>
+      <p class="lede">I’m Ananya Mittal, a data scientist and Master of Analytics student at UC Berkeley. Each project below asks you something first. Take a guess, see the answer, then try the work yourself. It all runs on this page.</p>
+      <fieldset class="role" id="role">
+        <legend>I’m hiring for</legend>
+        <div class="role-opts"></div>
+        <p class="role-out" aria-live="polite">Pick one and I’ll point you to three questions.</p>
+      </fieldset>
+      <p class="hero-go"><a class="btn" id="start" href="#q1">Start with question 1</a><button class="link" type="button" id="reveal">Just show me the answers</button></p>
     </div>
-    <div class="hero-stats reveal d5">
-      <div class="container stats-grid">
-        <div class="stat"><span class="stat-num" data-count="5" data-suffix="M+">0</span><span class="stat-label">transaction records analyzed</span></div>
-        <div class="stat"><span class="stat-num" data-count="100" data-prefix="$" data-suffix="K">0</span><span class="stat-label">simulated capital managed by my trading bot</span></div>
-        <div class="stat"><span class="stat-num" data-count="30" data-prefix="&lt;" data-suffix="s">0</span><span class="stat-label">latency, end-to-end ETL pipeline</span></div>
-        <div class="stat"><span class="stat-num" data-count="6" data-suffix="+">0</span><span class="stat-label">published data science articles</span></div>
-      </div>
+    <div class="hero-form">
+      <div class="name-grid" id="nameGrid" aria-hidden="true"></div>
+      <label class="try-name" for="yourName"><span>Now yours</span><input id="yourName" maxlength="13" autocomplete="off" spellcheck="false" placeholder="Type your name"></label>
     </div>
   </section>
 
-  <!-- ═══ MARQUEE ═══ -->
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track">
-      <span>Python · SQL · Machine Learning · ETL Pipelines · Applied AI &amp; LLMs · A/B Testing · Tableau · AWS · Docker · scikit-learn · </span>
-      <span>Python · SQL · Machine Learning · ETL Pipelines · Applied AI &amp; LLMs · A/B Testing · Tableau · AWS · Docker · scikit-learn · </span>
+  <section class="index" aria-labelledby="index-t">
+    <h2 id="index-t">What’s on the test</h2>
+    <ol>
+      <li><a href="#q1"><b>1</b> <span>HeadlineIQ</span></a> <span class="d">Picks the better of two headlines, and says when a test is worth running.</span></li>
+      <li><a href="#q2"><b>2</b> <span>Kidney exchange</span></a> <span class="d">Decides which patients and donors should swap, so the most people get a kidney.</span></li>
+      <li><a href="#q3"><b>3</b> <span>OfficeSpeak</span></a> <span class="d">Rewrites a blunt message for work, and shows what it changed and why.</span></li>
+      <li><a href="#q4"><b>4</b> <span>911 call priority</span></a> <span class="d">Predicts how urgent a police call is from what’s known when it comes in.</span></li>
+      <li><a href="#q5"><b>5</b> <span>What is this emoji doing?</span></a> <span class="d">An audit of 1,530 emoji labels that two people barely agreed on.</span></li>
+      <li><a href="#q6"><b>6</b> <span>Vintage store database</span></a> <span class="d">A database for a shop where every item is one of a kind.</span></li>
+      <li><a href="#q7"><b>7</b> <span>Gift Concierge</span></a> <span class="d">Finds a gift from one sentence, and remembers what you gave last time.</span></li>
+      <li><a href="#q8"><b>8</b> <span>Bank transactions</span></a> <span class="d">Looking for groups in 1,048,567 transactions from an Indian bank.</span></li>
+      <li><a href="#q9"><b>9</b> <span>Arbitrage finder</span></a> <span class="d">Compares prediction-market prices with a bookmaker’s to find bets that look mispriced.</span></li>
+      <li><a href="#q10"><b>10</b> <span>Paper-trading bot</span></a> <span class="d">Places practice orders, using another exchange as a guide to the right price.</span></li>
+      <li><a href="#q11"><b>11</b> <span>Order book recorder</span></a> <span class="d">Keeps a live copy of an exchange’s order book, one update at a time.</span></li>
+      <li><a href="#q12"><b>12</b> <span>Peer group analysis</span></a> <span class="d">Flags records that are odd for their own group.</span></li>
+      <li><a href="#q13"><b>13</b> <span>RateMyProfessors</span></a> <span class="d">Which claims about professor ratings hold up, across 52,371 professors.</span></li>
+      <li><a href="#q14"><b>14</b> <span>Loan approval</span></a> <span class="d">A 99% accurate model, and why that should make you suspicious.</span></li>
+      <li><a href="#q15"><b>15</b> <span>FIFA 22 ratings and wages</span></a> <span class="d">What goes into a player’s rating, and what a rating point is worth.</span></li>
+      <li><a href="#q16"><b>16</b> <span>Huffman coding</span></a> <span class="d">A file compressor written in Java.</span></li>
+      <li><a href="#q17"><b>17</b> <span>Lane Dodger</span></a> <span class="d">My first Java game, rewritten for the browser.</span></li>
+    </ol>
+  </section>
+
+  <div class="test">
+    <aside class="sheet" id="sheet" aria-label="Answer sheet"></aside>
+    <div class="booklet">
+    <section class="part" id="main" aria-labelledby="main-t">
+      <header class="part-head"><h2 id="main-t">Questions</h2><p>Eight projects. Take a guess, then try the thing itself.</p></header>
+      <article class="q" id="q1" data-demo="headlines" data-right="1">
+        <div class="q-about">
+          <h3><span class="num">1</span>HeadlineIQ</h3>
+          <p class="q-line">Picks the better of two headlines, and says when a test is worth running.</p>
+          <p>Editors write several headlines for a story and can run only one. We trained four models on 25,468 real tests from Upworthy, then worked out what to do with a prediction you only half trust: publish now, run a short test, or run a long one.</p>
+          <p class="q-meta">Group project, UC Berkeley, 2026. Python, DistilBERT, scikit-learn, simulation.</p>
+          <p class="q-links"><a href="https://github.com/am12523/headlineiq">Code</a></p>
+        </div>
+        <div class="q-ask">
+          <p class="ask" id="ask1">Our best model reads two headlines for the same story. How often does it pick the one that got more clicks?</p>
+          <div class="opts" role="group" aria-labelledby="ask1">
+          <button class="opt" type="button" data-i="0"><span class="bub" aria-hidden="true">A</span><span>52%</span></button>
+          <button class="opt" type="button" data-i="1"><span class="bub" aria-hidden="true">B</span><span>64%</span></button>
+          <button class="opt" type="button" data-i="2"><span class="bub" aria-hidden="true">C</span><span>81%</span></button>
+          <button class="opt" type="button" data-i="3"><span class="bub" aria-hidden="true">D</span><span>95%</span></button>
+          </div>
+          <div class="reply" role="status"><p class="why" hidden>It gets 64%, on stories held out from training. That sounds low until you see how noisy clicks are: a typical headline gets about 31, so even a perfect model would stop near 81%. The useful part is knowing when to trust it. Below 55% confidence, run a long test. From 70%, just publish.</p></div>
+        </div>
+        <div class="demo"><p class="demo-head">Play ten rounds against the model, or give it two headlines of your own.</p><div class="demo-body"></div></div>
+      </article>
+      <article class="q" id="q2" data-demo="kidney" data-right="1">
+        <div class="q-about">
+          <h3><span class="num">2</span>Kidney exchange</h3>
+          <p class="q-line">Decides which patients and donors should swap, so the most people get a kidney.</p>
+          <p>If your donor isn’t a match for you, you can trade with another pair in the same position. Sometimes it takes a loop of three. We wrote integer programs that pick the best set of loops and prove nothing beats it, for pools of up to 512 pairs, in about 6 seconds.</p>
+          <p class="q-meta">Group project, UC Berkeley, 2026. Integer programming, Gurobi, HiGHS, Python.</p>
+          <p class="q-links"><a href="https://github.com/am12523/kidney-exchange">Code</a><a href="https://am12523.github.io/kidney-exchange/">Larger pools</a></p>
+        </div>
+        <div class="q-ask">
+          <p class="ask" id="ask2">Every surgery in a loop has to happen or none do, so hospitals cap the length. In a pool of 512 pairs, how many transplants do you lose by allowing only two-way swaps?</p>
+          <div class="opts" role="group" aria-labelledby="ask2">
+          <button class="opt" type="button" data-i="0"><span class="bub" aria-hidden="true">A</span><span>None</span></button>
+          <button class="opt" type="button" data-i="1"><span class="bub" aria-hidden="true">B</span><span>About 22</span></button>
+          <button class="opt" type="button" data-i="2"><span class="bub" aria-hidden="true">C</span><span>About 90</span></button>
+          <button class="opt" type="button" data-i="3"><span class="bub" aria-hidden="true">D</span><span>About 200</span></button>
+          </div>
+          <div class="reply" role="status"><p class="why" hidden>About 22 out of 323. Allow loops of three and you get back all but 0.1 of them, so there’s almost no reason to go longer.</p></div>
+        </div>
+        <div class="demo"><p class="demo-head">Build a plan by hand, then see if the solver can beat it.</p><div class="demo-body"></div></div>
+      </article>
+      <article class="q" id="q3" data-demo="officespeak" data-right="2">
+        <div class="q-about">
+          <h3><span class="num">3</span>OfficeSpeak</h3>
+          <p class="q-line">Rewrites a blunt message for work, and shows what it changed and why.</p>
+          <p>Pick a voice, from diplomatic to passive-aggressive. It lists every change with a reason, turns corporate speak back into plain English, and refuses to dress up something that’s only an insult. The version below talks to the real app.</p>
+          <p class="q-meta">Personal project, 2026. FastAPI, React, Postgres, Gemini, Docker.</p>
+          <p class="q-links"><a href="https://github.com/am12523/officespeak">Code</a><a href="https://officespeak.onrender.com/">Full app</a></p>
+        </div>
+        <div class="q-ask">
+          <p class="ask" id="ask3">Every rewrite gets a before-and-after score for readability and jargon. What does the scoring?</p>
+          <div class="opts" role="group" aria-labelledby="ask3">
+          <button class="opt" type="button" data-i="0"><span class="bub" aria-hidden="true">A</span><span>The model that wrote it</span></button>
+          <button class="opt" type="button" data-i="1"><span class="bub" aria-hidden="true">B</span><span>A second model</span></button>
+          <button class="opt" type="button" data-i="2"><span class="bub" aria-hidden="true">C</span><span>A formula</span></button>
+          <button class="opt" type="button" data-i="3"><span class="bub" aria-hidden="true">D</span><span>A vote by users</span></button>
+          </div>
+          <div class="reply" role="status"><p class="why" hidden>Formulas do it. Ask a language model to grade its own rewrite and you get a different number each time. Readability is Flesch Reading Ease and jargon is a match against 138 phrases, so the same text always scores the same. Professionalism has no formula, so the app labels that one as the model’s opinion.</p></div>
+        </div>
+        <div class="demo"><p class="demo-head">Type what you really want to say. The scores move as you type.</p><div class="demo-body"></div></div>
+      </article>
+      <article class="q" id="q4" data-demo="calls" data-right="0">
+        <div class="q-about">
+          <h3><span class="num">4</span>911 call priority</h3>
+          <p class="q-line">Predicts how urgent a police call is from what’s known when it comes in.</p>
+          <p>Trained on 386,000 calls in Tempe, Arizona, and scored on the year after. It came 24th of 141 teams on the public leaderboard of the 2026 Data 4 Good competition.</p>
+          <p class="q-meta">Team entry, 2026. LightGBM, logistic regression, rare classes.</p>
+          <p class="q-links"><a href="https://github.com/am12523/tempe-911-priority">Code</a></p>
+        </div>
+        <div class="q-ask">
+          <p class="ask" id="ask4">A standard model gets 95% of 2024’s calls right. How many of the 309 rarest, priority 6 calls does it find?</p>
+          <div class="opts" role="group" aria-labelledby="ask4">
+          <button class="opt" type="button" data-i="0"><span class="bub" aria-hidden="true">A</span><span>None</span></button>
+          <button class="opt" type="button" data-i="1"><span class="bub" aria-hidden="true">B</span><span>31</span></button>
+          <button class="opt" type="button" data-i="2"><span class="bub" aria-hidden="true">C</span><span>155</span></button>
+          <button class="opt" type="button" data-i="3"><span class="bub" aria-hidden="true">D</span><span>294</span></button>
+          </div>
+          <div class="reply" role="status"><p class="why" hidden>It finds none. They’re 0.2% of calls, so ignoring them barely dents accuracy. We gave them a model of their own, which finds 254 of the 309. The price is false alarms, about 29 for every real one. The contest rewards that trade. A dispatch center probably shouldn’t.</p></div>
+        </div>
+        <div class="demo"><p class="demo-head">You set the alarm. How many false ones would you accept to catch a real one?</p><div class="demo-body"></div></div>
+      </article>
+      <article class="q" id="q5" data-demo="emoji" data-right="0" data-short="Emoji labels">
+        <div class="q-about">
+          <h3><span class="num">5</span>What is this emoji doing?</h3>
+          <p class="q-line">An audit of 1,530 emoji labels that two people barely agreed on.</p>
+          <p>Two annotators labeled what each emoji was doing in a Reddit post: showing a feeling, standing in for a word, signaling sarcasm, or decorating. The audit asks whether those labels can be trusted before anyone trains a model on them.</p>
+          <p class="q-meta">Group project, NYU, 2026. Annotation quality, mutual information, Cohen’s kappa.</p>
+          <p class="q-links"><a href="https://github.com/am12523/emoji-label-nlp">Code</a><a href="https://am12523.github.io/emoji-label-nlp/">Label some yourself</a></p>
+        </div>
+        <div class="q-ask">
+          <p class="ask" id="ask5">The two agreed barely more than chance. What did the audit find in the spreadsheet?</p>
+          <div class="opts" role="group" aria-labelledby="ask5">
+          <button class="opt" type="button" data-i="0"><span class="bub" aria-hidden="true">A</span><span>One person’s labels were a row off</span></button>
+          <button class="opt" type="button" data-i="1"><span class="bub" aria-hidden="true">B</span><span>Half the labels were blank</span></button>
+          <button class="opt" type="button" data-i="2"><span class="bub" aria-hidden="true">C</span><span>They had different emojis</span></button>
+          <button class="opt" type="button" data-i="3"><span class="bub" aria-hidden="true">D</span><span>Some rows were in there twice</span></button>
+          </div>
+          <div class="reply" role="status"><p class="why" hidden>One column was a row off. About 170 rows in it slips, and every label after that sits one row above its post. Moving them back takes agreement from 0.07 to 0.16, where 0 is chance and 1 is perfect. That’s still low, because the two also had different rules for the same emoji, so these labels aren’t ready to train on.</p></div>
+        </div>
+        <div class="demo"><p class="demo-head">Slide the first column until the pattern comes back.</p><div class="demo-body"></div></div>
+      </article>
+      <article class="q" id="q6" data-demo="vintage" data-right="3" data-short="Vintage store">
+        <div class="q-about">
+          <h3><span class="num">6</span>Vintage store database</h3>
+          <p class="q-line">A database for a shop where every item is one of a kind.</p>
+          <p>A 31-table design for sales, rentals, repairs and consignments across two shops, with SQL that ranks which customers to message and which items to turn down at the counter. The database loads right here in your browser. Everyone in it is made up.</p>
+          <p class="q-meta">Group project, UC Berkeley, 2026. MySQL, data modeling, window functions, Python.</p>
+          <p class="q-links"><a href="https://github.com/am12523/vintage-store-db">Code</a></p>
+        </div>
+        <div class="q-ask">
+          <p class="ask" id="ask6">One 1960s necklace comes in. Who should hear about it first?</p>
+          <div class="opts" role="group" aria-labelledby="ask6">
+          <button class="opt" type="button" data-i="0"><span class="bub" aria-hidden="true">A</span><span>Whoever spends the most</span></button>
+          <button class="opt" type="button" data-i="1"><span class="bub" aria-hidden="true">B</span><span>Whoever came in most recently</span></button>
+          <button class="opt" type="button" data-i="2"><span class="bub" aria-hidden="true">C</span><span>Whoever’s taste fits best</span></button>
+          <button class="opt" type="button" data-i="3"><span class="bub" aria-hidden="true">D</span><span>All three, multiplied together</span></button>
+          </div>
+          <div class="reply" role="status"><p class="why" hidden>All three, multiplied. Adding them up would let a big spender who never buys anything like it float to the top. With multiplication, a zero on taste is a zero overall, so four of the ten repeat customers get no message.</p></div>
+        </div>
+        <div class="demo"><p class="demo-head">Pick a new arrival to rank the customers, or write your own SQL.</p><div class="demo-body"></div></div>
+      </article>
+      <article class="q" id="q7" data-demo="gift" data-right="2">
+        <div class="q-about">
+          <h3><span class="num">7</span>Gift Concierge</h3>
+          <p class="q-line">Finds a gift from one sentence, and remembers what you gave last time.</p>
+          <p>Built for the 2026 Walmart case competition. It pulls the budget, the deadline and the person out of your sentence, drops anything that breaks a rule, and ranks what’s left from 47 real listings.</p>
+          <p class="q-meta">Group project, 2026. Ranking, TypeScript, Python.</p>
+          <p class="q-links"><a href="https://github.com/am12523/gift-concierge">Code</a><a href="https://am12523.github.io/gift-concierge/">Full app</a></p>
+        </div>
+        <div class="q-ask">
+          <p class="ask" id="ask7">Searches for spa gift sets were up 1,333%. What should the ranking do about it?</p>
+          <div class="opts" role="group" aria-labelledby="ask7">
+          <button class="opt" type="button" data-i="0"><span class="bub" aria-hidden="true">A</span><span>Move them to the top</span></button>
+          <button class="opt" type="button" data-i="1"><span class="bub" aria-hidden="true">B</span><span>Ignore trends altogether</span></button>
+          <button class="opt" type="button" data-i="2"><span class="bub" aria-hidden="true">C</span><span>Cap the growth and check how many people search</span></button>
+          <button class="opt" type="button" data-i="3"><span class="bub" aria-hidden="true">D</span><span>Double their score</span></button>
+          </div>
+          <div class="reply" role="status"><p class="why" hidden>Cap it. The searches had grown from almost nothing: the level was 0.5 out of 100. So the level drives the trend score, and growth can only nudge it.</p></div>
+        </div>
+        <div class="demo"><p class="demo-head">Describe who you’re shopping for. Every rejected item keeps its reason.</p><div class="demo-body"></div></div>
+      </article>
+      <article class="q" id="q8" data-demo="bank" data-right="2" data-short="Bank data">
+        <div class="q-about">
+          <h3><span class="num">8</span>Bank transactions</h3>
+          <p class="q-line">Looking for groups in 1,048,567 transactions from an Indian bank.</p>
+          <p>I first explored this public dataset during my internship with EY India’s internal audit team. My first clustering gave three clean groups. When I came back to describe them, they fell apart.</p>
+          <p class="q-meta">2023, redone in 2026. Clustering, data quality, geospatial.</p>
+          <p class="q-links"><a href="https://github.com/am12523/EY_Internship_Bank_Transactions_Dataset">Code</a></p>
+        </div>
+        <div class="q-ask">
+          <p class="ask" id="ask8">What were the three groups?</p>
+          <div class="opts" role="group" aria-labelledby="ask8">
+          <button class="opt" type="button" data-i="0"><span class="bub" aria-hidden="true">A</span><span>Students, families and retirees</span></button>
+          <button class="opt" type="button" data-i="1"><span class="bub" aria-hidden="true">B</span><span>Low, middle and high balances</span></button>
+          <button class="opt" type="button" data-i="2"><span class="bub" aria-hidden="true">C</span><span>August, September on, and people with no birth date</span></button>
+          <button class="opt" type="button" data-i="3"><span class="bub" aria-hidden="true">D</span><span>Men, women and businesses</span></button>
+          </div>
+          <div class="reply" role="status"><p class="why" hidden>They were the calendar and a missing value. The bank stores an unknown birth date as 1/1/1800, so 57,339 rows looked like customers aged 216. Each fix on its own only exposes the next problem.</p></div>
+        </div>
+        <div class="demo"><p class="demo-head">Switch on one fix at a time and rerun the clustering, or look at the city map.</p><div class="demo-body"></div></div>
+      </article>
+    </section>
+    <section class="part" id="esx" aria-labelledby="esx-t">
+      <header class="part-head"><h2 id="esx-t">From my internship</h2><p>I worked on market data at Empire Sports Exchange, a prediction market for sports. That code is private, so these are small working models of it.</p></header>
+      <article class="q q-side" id="q9" data-demo="arbitrage" data-right="1">
+        <div class="q-about">
+          <h3><span class="num">9</span>Arbitrage finder</h3>
+          <p class="q-line">Compares prediction-market prices with a bookmaker’s to find bets that look mispriced.</p>
+          <p>It pulls NFL prices from Kalshi and Pinnacle, takes out the bookmaker’s cut, and works out how much to stake when the two disagree. It’s a simulation, so no bets are placed.</p>
+          <p class="q-meta">2025. Python, REST APIs, Kelly criterion.</p>
+          <p class="q-links"><span>Private code</span></p>
+        </div>
+        <div class="q-ask">
+          <p class="ask" id="ask9">A bookmaker’s prices give one team a 55% chance and the other 50%. That adds up to 105%. What’s the extra 5%?</p>
+          <div class="opts" role="group" aria-labelledby="ask9">
+          <button class="opt" type="button" data-i="0"><span class="bub" aria-hidden="true">A</span><span>The chance of a tie</span></button>
+          <button class="opt" type="button" data-i="1"><span class="bub" aria-hidden="true">B</span><span>The bookmaker’s cut</span></button>
+          <button class="opt" type="button" data-i="2"><span class="bub" aria-hidden="true">C</span><span>Rounding</span></button>
+          <button class="opt" type="button" data-i="3"><span class="bub" aria-hidden="true">D</span><span>A pricing mistake</span></button>
+          </div>
+          <div class="reply" role="status"><p class="why" hidden>It’s the bookmaker’s cut. Divide both by 105% and you get the real estimate, about 52% and 48%. Skip that step and you’ll see good bets that aren’t there.</p></div>
+        </div>
+        <div class="demo"><p class="demo-head">Move the prices until a bet is worth making. The numbers are made up.</p><div class="demo-body"></div></div>
+      </article>
+      <article class="q q-side" id="q10" data-demo="bot" data-right="2" data-short="Trading bot">
+        <div class="q-about">
+          <h3><span class="num">10</span>Paper-trading bot</h3>
+          <p class="q-line">Places practice orders, using another exchange as a guide to the right price.</p>
+          <p>It ran $100K of simulated money across 10+ NFL markets, with a limit on every market and every order. Kalshi’s price is the guide, and the bot keeps its own orders a little better than that.</p>
+          <p class="q-meta">2025. Python, REST APIs.</p>
+          <p class="q-links"><span>Private code</span></p>
+        </div>
+        <div class="q-ask">
+          <p class="ask" id="ask10">The guide price wobbles all day. When should the bot replace its orders?</p>
+          <div class="opts" role="group" aria-labelledby="ask10">
+          <button class="opt" type="button" data-i="0"><span class="bub" aria-hidden="true">A</span><span>Every time it moves</span></button>
+          <button class="opt" type="button" data-i="1"><span class="bub" aria-hidden="true">B</span><span>Once an hour</span></button>
+          <button class="opt" type="button" data-i="2"><span class="bub" aria-hidden="true">C</span><span>Only once it has moved a full cent</span></button>
+          <button class="opt" type="button" data-i="3"><span class="bub" aria-hidden="true">D</span><span>Never</span></button>
+          </div>
+          <div class="reply" role="status"><p class="why" hidden>Once it has moved a full cent. Chasing every wobble means cancelling and resending all day. Waiting too long leaves old prices out for someone else to pick off.</p></div>
+        </div>
+        <div class="demo"><p class="demo-head">Change how far the price has to move, and watch the trade-off. The prices are simulated.</p><div class="demo-body"></div></div>
+      </article>
+      <article class="q q-side" id="q11" data-demo="book" data-right="2" data-short="Order book">
+        <div class="q-about">
+          <h3><span class="num">11</span>Order book recorder</h3>
+          <p class="q-line">Keeps a live copy of an exchange’s order book, one update at a time.</p>
+          <p>It listens to Kalshi’s live feed for NBA games and writes down every change, so the book can be replayed later exactly as it was.</p>
+          <p class="q-meta">2025. Python, WebSockets.</p>
+          <p class="q-links"><span>Private code</span></p>
+        </div>
+        <div class="q-ask">
+          <p class="ask" id="ask11">Updates arrive numbered 41, 42, 44. What should the recorder do?</p>
+          <div class="opts" role="group" aria-labelledby="ask11">
+          <button class="opt" type="button" data-i="0"><span class="bub" aria-hidden="true">A</span><span>Carry on, one update won’t matter</span></button>
+          <button class="opt" type="button" data-i="1"><span class="bub" aria-hidden="true">B</span><span>Ask for 43 again</span></button>
+          <button class="opt" type="button" data-i="2"><span class="bub" aria-hidden="true">C</span><span>Throw its copy away and fetch a fresh one</span></button>
+          <button class="opt" type="button" data-i="3"><span class="bub" aria-hidden="true">D</span><span>Stop recording</span></button>
+          </div>
+          <div class="reply" role="status"><p class="why" hidden>Fetch a fresh one. Every update is a change to the last state, so once 43 is lost, everything after it could be wrong and nothing will look broken.</p></div>
+        </div>
+        <div class="demo"><p class="demo-head">Send updates, lose one on the way, and see what happens to the copy.</p><div class="demo-body"></div></div>
+      </article>
+    </section>
+    <section class="part" id="extra" aria-labelledby="extra-t">
+      <header class="part-head"><h2 id="extra-t">Extra credit</h2><p>Smaller projects, mostly from NYU. Several were wrong the first time.</p></header>
+      <article class="q q-side" id="q12" data-demo="peers" data-right="2" data-short="Peer groups">
+        <div class="q-about">
+          <h3><span class="num">12</span>Peer group analysis</h3>
+          <p class="q-line">Flags records that are odd for their own group.</p>
+          <p>An account can look normal next to the whole bank and strange next to accounts like it. I built the first version with the fraud and risk team at SAS India in 2024. This one uses a public employee dataset, so nothing here belongs to a client.</p>
+          <p class="q-meta">2024, redone in 2026. Clustering, anomaly detection.</p>
+          <p class="q-links"><a href="https://github.com/am12523/Peer_Group_Analysis">Code</a></p>
+        </div>
+        <div class="q-ask">
+          <p class="ask" id="ask12">I hid 100 odd records and looked only at the top 5%. Comparing with everyone found 46 of them. Comparing with peers?</p>
+          <div class="opts" role="group" aria-labelledby="ask12">
+          <button class="opt" type="button" data-i="0"><span class="bub" aria-hidden="true">A</span><span>12</span></button>
+          <button class="opt" type="button" data-i="1"><span class="bub" aria-hidden="true">B</span><span>46</span></button>
+          <button class="opt" type="button" data-i="2"><span class="bub" aria-hidden="true">C</span><span>82</span></button>
+          <button class="opt" type="button" data-i="3"><span class="bub" aria-hidden="true">D</span><span>All 100</span></button>
+          </div>
+          <div class="reply" role="status"><p class="why" hidden>82, on average. It isn’t magic, though. When the odd record was a rare mix of ordinary values, every method did no better than chance.</p></div>
+        </div>
+        <div class="demo"><p class="demo-head">Describe an employee. Are they unusual?</p><div class="demo-body"></div></div>
+      </article>
+      <article class="q q-side" id="q13" data-demo="rmp" data-right="3" data-short="Professors">
+        <div class="q-about">
+          <h3><span class="num">13</span>RateMyProfessors</h3>
+          <p class="q-line">Which claims about professor ratings hold up, across 52,371 professors.</p>
+          <p>Do men get better scores? Yes, by 0.06 points out of 5. Do easy professors? Yes, by a lot more. With this much data almost everything is significant, so the size of the gap is what counts.</p>
+          <p class="q-meta">NYU, 2024, redone in 2026. Effect sizes, regression, missing data.</p>
+          <p class="q-links"><a href="https://github.com/am12523/Professor_Effectiveness_Assessment">Code</a></p>
+        </div>
+        <div class="q-ask">
+          <p class="ask" id="ask13">A professor’s rating and “would take again” ask almost the same thing. My first version put the correlation at only 0.32. What was it really?</p>
+          <div class="opts" role="group" aria-labelledby="ask13">
+          <button class="opt" type="button" data-i="0"><span class="bub" aria-hidden="true">A</span><span>0.10</span></button>
+          <button class="opt" type="button" data-i="1"><span class="bub" aria-hidden="true">B</span><span>0.32</span></button>
+          <button class="opt" type="button" data-i="2"><span class="bub" aria-hidden="true">C</span><span>0.60</span></button>
+          <button class="opt" type="button" data-i="3"><span class="bub" aria-hidden="true">D</span><span>0.88</span></button>
+          </div>
+          <div class="reply" role="status"><p class="why" hidden>0.88. “Would take again” is blank for 77% of professors, and I’d filled every blank with the median. That gave 40,211 people the same made-up answer.</p></div>
+        </div>
+        <div class="demo"><p class="demo-head">Fill in the blanks the way I did, and watch the correlation disappear.</p><div class="demo-body"></div></div>
+      </article>
+      <article class="q q-side" id="q14" data-demo="loan" data-right="2">
+        <div class="q-about">
+          <h3><span class="num">14</span>Loan approval</h3>
+          <p class="q-line">A 99% accurate model, and why that should make you suspicious.</p>
+          <p>4,269 applications and one question: what decides them? A tree with three levels does as well as gradient boosting here, and you can read it.</p>
+          <p class="q-meta">Group project, NYU, 2024, redone in 2026. Decision trees, cross-validation.</p>
+          <p class="q-links"><a href="https://github.com/am12523/loan_approval_project">Code</a></p>
+        </div>
+        <div class="q-ask">
+          <p class="ask" id="ask14">Your credit score is too low. What gets this lender to say yes anyway?</p>
+          <div class="opts" role="group" aria-labelledby="ask14">
+          <button class="opt" type="button" data-i="0"><span class="bub" aria-hidden="true">A</span><span>A degree</span></button>
+          <button class="opt" type="button" data-i="1"><span class="bub" aria-hidden="true">B</span><span>More savings</span></button>
+          <button class="opt" type="button" data-i="2"><span class="bub" aria-hidden="true">C</span><span>Asking for more money</span></button>
+          <button class="opt" type="button" data-i="3"><span class="bub" aria-hidden="true">D</span><span>Being self-employed</span></button>
+          </div>
+          <div class="reply" role="status"><p class="why" hidden>Asking for more. Below a score of 550, short loans of at least three times yearly income were approved 98% of the time. Smaller ones never were. No real lender works like that, so I take it as a sign the dataset was generated by a rule.</p></div>
+        </div>
+        <div class="demo"><p class="demo-head">Get turned down, then get approved.</p><div class="demo-body"></div></div>
+      </article>
+      <article class="q q-side" id="q15" data-demo="fifa" data-right="2" data-short="FIFA 22">
+        <div class="q-about">
+          <h3><span class="num">15</span>FIFA 22 ratings and wages</h3>
+          <p class="q-line">What goes into a player’s rating, and what a rating point is worth.</p>
+          <p>19,630 players. An extra point of attacking is worth 0.79 rating points to a striker and 0.07 to a centre back, which a single model for everyone misses.</p>
+          <p class="q-meta">NYU, 2023, redone in 2026. Regression, boosted trees.</p>
+          <p class="q-links"><a href="https://github.com/am12523/Analysis_of_FIFA22_dataset_using_python">Code</a></p>
+        </div>
+        <div class="q-ask">
+          <p class="ask" id="ask15">Two players have the same rating. One is in the Premier League and one is in MLS. What does the MLS player earn by comparison?</p>
+          <div class="opts" role="group" aria-labelledby="ask15">
+          <button class="opt" type="button" data-i="0"><span class="bub" aria-hidden="true">A</span><span>About the same</span></button>
+          <button class="opt" type="button" data-i="1"><span class="bub" aria-hidden="true">B</span><span>Half</span></button>
+          <button class="opt" type="button" data-i="2"><span class="bub" aria-hidden="true">C</span><span>A fifth</span></button>
+          <button class="opt" type="button" data-i="3"><span class="bub" aria-hidden="true">D</span><span>A fiftieth</span></button>
+          </div>
+          <div class="reply" role="status"><p class="why" hidden>About a fifth. Rating and league explain 88% of the variation in log wages, and one more rating point goes with 14% more pay. These are the game’s own estimates, not real contracts.</p></div>
+        </div>
+        <div class="demo"><p class="demo-head">Build a player and shop them around.</p><div class="demo-body"></div></div>
+      </article>
+      <article class="q q-side" id="q16" data-demo="huffman" data-right="1">
+        <div class="q-about">
+          <h3><span class="num">16</span>Huffman coding</h3>
+          <p class="q-line">A file compressor written in Java.</p>
+          <p>Common letters get short codes and rare ones get long codes, so the file shrinks and nothing is lost. The Java version works on any file. This one works on whatever you type.</p>
+          <p class="q-meta">NYU. Java, trees, heaps.</p>
+          <p class="q-links"><a href="https://github.com/am12523/Huffman_Encoder">Code</a></p>
+        </div>
+        <div class="q-ask">
+          <p class="ask" id="ask16">“she sells sea shells” takes 160 bits at 8 bits a letter. How small can Huffman coding make it?</p>
+          <div class="opts" role="group" aria-labelledby="ask16">
+          <button class="opt" type="button" data-i="0"><span class="bub" aria-hidden="true">A</span><span>8 bits</span></button>
+          <button class="opt" type="button" data-i="1"><span class="bub" aria-hidden="true">B</span><span>49 bits</span></button>
+          <button class="opt" type="button" data-i="2"><span class="bub" aria-hidden="true">C</span><span>80 bits</span></button>
+          <button class="opt" type="button" data-i="3"><span class="bub" aria-hidden="true">D</span><span>120 bits</span></button>
+          </div>
+          <div class="reply" role="status"><p class="why" hidden>49 bits, not counting the table of codes. There are only six different characters, and the common ones get the shortest codes.</p></div>
+        </div>
+        <div class="demo"><p class="demo-head">Type something and build the tree one merge at a time.</p><div class="demo-body"></div></div>
+      </article>
+      <article class="q q-side" id="q17" data-demo="game">
+        <div class="q-about">
+          <h3><span class="num">17</span>Lane Dodger</h3>
+          <p class="q-line">My first Java game, rewritten for the browser.</p>
+          <p>Stay out of the other cars’ way. Traffic gets faster the further you go, and there’s always at least one open lane.</p>
+          <p class="q-meta">NYU, redone in 2026. Java, JavaScript, canvas.</p>
+          <p class="q-links"><a href="https://github.com/am12523/Racing_Car_Game">Code</a></p>
+        </div>
+        <div class="q-ask">
+          <p class="ask" id="ask17">Last one. How many cars will you pass before you crash?</p>
+          <div class="opts" role="group" aria-labelledby="ask17">
+          <button class="opt" type="button" data-i="0"><span class="bub" aria-hidden="true">A</span><span>Fewer than 10</span></button>
+          <button class="opt" type="button" data-i="1"><span class="bub" aria-hidden="true">B</span><span>10 to 24</span></button>
+          <button class="opt" type="button" data-i="2"><span class="bub" aria-hidden="true">C</span><span>25 to 49</span></button>
+          <button class="opt" type="button" data-i="3"><span class="bub" aria-hidden="true">D</span><span>50 or more</span></button>
+          </div>
+          <div class="reply" role="status"><p class="why" hidden></p></div>
+        </div>
+        <div class="demo"><p class="demo-head">Arrow keys or A and D. On a phone, hold the left or right side of the road.</p><div class="demo-body"></div></div>
+      </article>
+    </section>
+      <section class="finish" id="finish" aria-labelledby="finish-t">
+        <h2 id="finish-t">Hand in your sheet</h2>
+        <p class="finish-score" aria-live="polite"></p>
+        <p class="finish-act"></p>
+      </section>
     </div>
   </div>
 
-  <!-- ═══ ABOUT ═══ -->
-  <section class="section" id="about">
-    <div class="container">
-      <p class="section-label reveal">01 — About</p>
-      <div class="about-grid">
-        <div class="about-text reveal">
-          <h2>I like the problems that sit between statistics, engineering, and product.</h2>
-          <p>Over the last three years I've shipped fraud-detection models at <b>SAS</b>, audited 5M+ bank transactions at <b>EY</b>, and built the real-time data infrastructure behind a prediction-market platform at <b>Empire Sports Exchange</b>, from ETL pipelines on AWS to an arbitrage engine.</p>
-          <p>Outside of work I led the <b>NYU Data Science Review</b> as Chief Editor and represented ~8,000 students as a <b>CAS Senator</b>. I care about analysis that's rigorous <i>and</i> readable.</p>
-        </div>
-        <aside class="about-side reveal d2">
-          <div class="edu-card">
-            <p class="mini-label">Education</p>
-            <div class="edu-item">
-              <div class="edu-top"><b>UC Berkeley</b><span class="mono-date">2026–27</span></div>
-              <p>Master of Analytics — College of Engineering, IEOR</p>
-            </div>
-            <div class="edu-item">
-              <div class="edu-top"><b>New York University</b><span class="mono-date">2022–26</span></div>
-              <p>B.A. Economics &amp; Computer Science, Minor in Data Science</p>
-              <p class="edu-honors">3.73 GPA · Dean's List · University Honors · Presidential Honors Scholar</p>
-            </div>
-          </div>
-        </aside>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══ EXPERIENCE ═══ -->
-  <section class="section section-alt" id="experience">
-    <div class="container">
-      <p class="section-label reveal">02 — Experience</p>
-      <h2 class="section-title reveal">Where I've worked</h2>
-
-      <div class="xp-list">
-        <article class="xp reveal">
-          <div class="xp-meta"><span class="mono-date">Jun 2025 — Apr 2026</span></div>
-          <div class="xp-main">
-            <h3>Data Science Intern <span class="xp-co">— Empire Sports Exchange</span></h3>
-            <ul>
-              <li>Built an end-to-end ETL pipeline (AWS EC2, Docker) for real-time sports news ingestion &amp; summarization across 5+ verticals, with under 30-second latency</li>
-              <li>Engineered a cross-exchange arbitrage engine over the Kalshi, Pinnacle &amp; Polymarket APIs to surface pricing inefficiencies</li>
-              <li>Developed a paper-trading bot managing $100K allocation across 10+ NFL markets with Kelly-criterion position sizing</li>
-              <li>Architected the product analytics dashboard live on esxtrade.com/markets — volume, engagement funnels &amp; market KPIs</li>
-            </ul>
-            <p class="xp-tags">AWS · Docker · Python · Streamlit · REST APIs</p>
-          </div>
-        </article>
-
-        <article class="xp reveal">
-          <div class="xp-meta"><span class="mono-date">Jul — Aug 2024</span></div>
-          <div class="xp-main">
-            <h3>Technical Intern, Fraud &amp; Risk <span class="xp-co">— SAS India</span></h3>
-            <ul>
-              <li>Designed a peer-group anomaly detection model to flag potential fraud accounts using clustering and statistical thresholds</li>
-              <li>Authored internal white papers and client-facing reports; researched mule-account networks to inform detection strategy</li>
-            </ul>
-            <p class="xp-tags">Anomaly detection · Clustering · Risk analytics</p>
-          </div>
-        </article>
-
-        <article class="xp reveal">
-          <div class="xp-meta"><span class="mono-date">Jun — Jul 2023</span></div>
-          <div class="xp-main">
-            <h3>Data Analyst Intern, Internal Audit <span class="xp-co">— EY India</span></h3>
-            <ul>
-              <li>Ran univariate, bivariate &amp; clustering analyses on 5M+ bank transaction records to surface anomalous patterns and audit-risk indicators</li>
-              <li>Built a reusable geospatial visualization module for mapping financial transactions across regions</li>
-            </ul>
-            <p class="xp-tags">Python · Clustering · Geospatial viz</p>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══ PROJECTS ═══ -->
-  <section class="section" id="projects">
-    <div class="container">
-      <div class="section-head">
+  <section class="plain" id="experience" aria-labelledby="exp-t">
+    <h2 id="exp-t">Experience</h2>
+    <div class="rows">
+      <article class="row">
+        <p class="when">Jun 2025 to Apr 2026</p>
         <div>
-          <p class="section-label reveal">03 — Selected projects</p>
-          <h2 class="section-title reveal">Work I'm proud of</h2>
+          <h3>Data Science Intern, Empire Sports Exchange</h3>
+          <ul>
+            <li>Built a pipeline that collects and summarizes news across 5+ sports, end to end in under 30 seconds, on AWS and Docker.</li>
+            <li>Wrote a simulation that compares Kalshi and Pinnacle prices to find bets that look mispriced. <a href="#q9">Try it in question 9</a></li>
+            <li>Built a paper-trading bot that manages $100K of simulated money across 10+ NFL markets. <a href="#q10">Question 10</a></li>
+            <li>Designed the product analytics dashboard live on esxtrade.com/markets, covering volume, engagement funnels and market KPIs.</li>
+            <li>Built an F1 dashboard with race data and driver tracking.</li>
+          </ul>
         </div>
-        <a class="ghost-link reveal" href="https://github.com/am12523?tab=repositories" target="_blank" rel="noopener">All repos on GitHub ↗</a>
-      </div>
-
-      <div class="proj-grid">
-        <article class="proj reveal">
-          <div class="proj-top"><span class="proj-num">P·01</span></div>
-          <h3>OfficeSpeak</h3>
-          <p>Rewrites a blunt message for work and shows what it changed and why. Readability and jargon scores are computed with formulas, so the model never grades itself on those.</p>
-          <p class="proj-tags">FastAPI · React · Postgres · Gemini · Docker</p>
-          <div class="proj-links">
-            <a href="https://officespeak.onrender.com/" target="_blank" rel="noopener">Open the app ↗</a>
-            <a href="https://github.com/am12523/officespeak" target="_blank" rel="noopener">Code ↗</a>
-          </div>
-        </article>
-        <article class="proj reveal d2">
-          <div class="proj-top"><span class="proj-num">P·02</span></div>
-          <h3>HeadlineIQ</h3>
-          <p>Picks the better of two headlines and says whether an A/B test is worth running. Built on 25,468 real headline tests. Right 63.6% of the time, where noise in the clicks caps any model near 81%.</p>
-          <p class="proj-tags">DistilBERT · scikit-learn · Simulation · Streamlit</p>
-          <div class="proj-links">
-            <a href="https://headlineiq-242a.streamlit.app/" target="_blank" rel="noopener">Open the app ↗</a>
-            <a href="https://github.com/am12523/headlineiq" target="_blank" rel="noopener">Code ↗</a>
-          </div>
-        </article>
-        <article class="proj reveal">
-          <div class="proj-top"><span class="proj-num">P·03</span></div>
-          <h3>Kidney Exchange</h3>
-          <p>Integer programs that decide which patient and donor pairs should swap kidneys. Pools of 512 pairs solve to proven optimality in about 6 seconds.</p>
-          <p class="proj-tags">Integer programming · Gurobi · HiGHS · Python</p>
-          <div class="proj-links">
-            <a href="https://am12523.github.io/kidney-exchange/" target="_blank" rel="noopener">Demo ↗</a>
-            <a href="https://github.com/am12523/kidney-exchange" target="_blank" rel="noopener">Code ↗</a>
-          </div>
-        </article>
-        <article class="proj reveal d2">
-          <div class="proj-top"><span class="proj-num">P·04</span></div>
-          <h3>911 Call Priority</h3>
-          <p>Predicts how urgent a police call is from what is known when it comes in. 24th of 141 teams on the public leaderboard, with a separate model for a class that is 0.2% of calls.</p>
-          <p class="proj-tags">LightGBM · Rare classes · 386K calls</p>
-          <div class="proj-links">
-            <a href="https://github.com/am12523/tempe-911-priority" target="_blank" rel="noopener">Code ↗</a>
-          </div>
-        </article>
-        <article class="proj reveal">
-          <div class="proj-top"><span class="proj-num">P·05</span></div>
-          <h3>Vintage Store Database</h3>
-          <p>A 31-table design for a shop where every item is one of a kind, with SQL that ranks which customers to message and which items to turn down.</p>
-          <p class="proj-tags">MySQL · Data modeling · Window functions</p>
-          <div class="proj-links">
-            <a href="https://am12523.github.io/vintage-store-db/" target="_blank" rel="noopener">Query it live ↗</a>
-            <a href="https://github.com/am12523/vintage-store-db" target="_blank" rel="noopener">Code ↗</a>
-          </div>
-        </article>
-        <article class="proj reveal d2">
-          <div class="proj-top"><span class="proj-num">P·06</span></div>
-          <h3>Gift Concierge</h3>
-          <p>Reads one sentence about who you are shopping for, filters real products by budget and delivery date, ranks them, and remembers past gifts.</p>
-          <p class="proj-tags">Ranking · TypeScript · Python</p>
-          <div class="proj-links">
-            <a href="https://am12523.github.io/gift-concierge/" target="_blank" rel="noopener">Demo ↗</a>
-            <a href="https://github.com/am12523/gift-concierge" target="_blank" rel="noopener">Code ↗</a>
-          </div>
-        </article>
-        <article class="proj reveal">
-          <div class="proj-top"><span class="proj-num">P·07</span></div>
-          <h3>What Is This Emoji Doing?</h3>
-          <p>An audit of 1,530 emoji labels that two annotators barely agreed on. One annotator’s labels had slipped down a row, and nobody had noticed.</p>
-          <p class="proj-tags">NLP · Annotation quality · Cohen’s kappa</p>
-          <div class="proj-links">
-            <a href="https://am12523.github.io/emoji-label-nlp/" target="_blank" rel="noopener">Demo ↗</a>
-            <a href="https://github.com/am12523/emoji-label-nlp" target="_blank" rel="noopener">Code ↗</a>
-          </div>
-        </article>
-        <article class="proj reveal d2">
-          <div class="proj-top"><span class="proj-num">P·08</span></div>
-          <h3>Bank Transactions</h3>
-          <p>Clustering on 1,048,567 transactions. My first clusters turned out to be the calendar and a missing-value code, so I rebuilt them.</p>
-          <p class="proj-tags">Clustering · Data quality · Geospatial</p>
-          <div class="proj-links">
-            <a href="https://am12523.github.io/EY_Internship_Bank_Transactions_Dataset/" target="_blank" rel="noopener">City map ↗</a>
-            <a href="https://github.com/am12523/EY_Internship_Bank_Transactions_Dataset" target="_blank" rel="noopener">Code ↗</a>
-          </div>
-        </article>
-      </div>
-
-      <div class="more reveal">
-        <p class="mini-label">More</p>
-        <ul class="more-list">
-          <li><a href="https://github.com/am12523/loan_approval_project" target="_blank" rel="noopener">Loan Approval Prediction ↗</a><span>a depth-3 tree that finds the rule behind 99% of decisions</span></li>
-          <li><a href="https://github.com/am12523/Peer_Group_Analysis" target="_blank" rel="noopener">Peer Group Analysis ↗</a><span>flags records that are odd for their own group</span></li>
-          <li><a href="https://github.com/am12523/Professor_Effectiveness_Assessment" target="_blank" rel="noopener">RateMyProfessors ↗</a><span>which rating gaps are big, and which are only significant</span></li>
-          <li><a href="https://github.com/am12523/Analysis_of_FIFA22_dataset_using_python" target="_blank" rel="noopener">FIFA 22 Ratings and Wages ↗</a><span>what a rating point is worth, by position and league</span></li>
-          <li><a href="https://github.com/am12523/Huffman_Encoder" target="_blank" rel="noopener">Huffman Coding ↗</a><span>a file compressor in Java, with a step-by-step demo</span></li>
-          <li><a href="https://github.com/am12523/Racing_Car_Game" target="_blank" rel="noopener">Lane Dodger ↗</a><span>my first Java game, now playable in the browser</span></li>
-          <li><b>World Bank Financial Inclusion</b><span>global indicators in Python and R</span></li>
-          <li><b>Cross-exchange arbitrage, paper-trading bot, sports news ETL and F1 dashboard</b><span>built at Empire Sports Exchange, so the code is private</span></li>
-        </ul>
-      </div>
+      </article>
+      <article class="row">
+        <p class="when">Jul to Aug 2024</p>
+        <div>
+          <h3>Technical Intern, Fraud and Risk, SAS India</h3>
+          <ul>
+            <li>Designed a peer-group model that flags possible fraud accounts by comparing each one with accounts like it. <a href="#q12">Try the public version in question 12</a></li>
+            <li>Wrote internal white papers and client reports, and researched mule-account networks for the detection strategy.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="row">
+        <p class="when">Jun to Jul 2023</p>
+        <div>
+          <h3>Data Analyst Intern, Internal Audit, EY India</h3>
+          <ul>
+            <li>Ran clustering and anomaly analysis on bank transactions to surface audit risks. <a href="#q8">See what went wrong the first time in question 8</a></li>
+            <li>Built a reusable tool for mapping transactions by region.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="row">
+        <p class="when">2026 to 2027</p>
+        <div><h3>UC Berkeley, Master of Analytics</h3><p>College of Engineering, IEOR department.</p></div>
+      </article>
+      <article class="row">
+        <p class="when">2022 to 2026</p>
+        <div><h3>New York University, B.A. Economics and Computer Science</h3><p>Minor in data science. 3.73 GPA, Dean’s List, University Honors, Presidential Honors Scholar. I also represented about 8,000 students as a CAS Senator.</p></div>
+      </article>
     </div>
   </section>
 
-  <!-- ═══ SKILLS ═══ -->
-  <section class="section section-alt" id="skills">
-    <div class="container">
-      <p class="section-label reveal">04 — Toolbox</p>
-      <h2 class="section-title reveal">What I work with</h2>
-
-      <div class="skills-grid">
-        <div class="skills-groups">
-          <div class="skill-group reveal">
-            <p class="mini-label">Languages &amp; tools</p>
-            <div class="chips"><span>Python</span><span>SQL</span><span>R</span><span>Java</span><span>C</span><span>Bash</span><span>Git</span><span>Tableau</span><span>Power BI</span><span>AWS EC2</span><span>Docker</span><span>Excel</span></div>
-          </div>
-          <div class="skill-group reveal">
-            <p class="mini-label">Machine learning</p>
-            <div class="chips"><span>Supervised &amp; unsupervised</span><span>Anomaly detection</span><span>Clustering</span><span>Classification</span><span>Regression</span><span>Feature engineering</span><span>Model evaluation</span></div>
-          </div>
-          <div class="skill-group reveal">
-            <p class="mini-label">Applied AI &amp; LLMs</p>
-            <div class="chips"><span>RAG</span><span>Agentic AI</span><span>Prompt engineering</span><span>LLM workflows</span><span>Semantic search</span></div>
-          </div>
-          <div class="skill-group reveal">
-            <p class="mini-label">Data engineering &amp; statistics</p>
-            <div class="chips"><span>ETL pipelines</span><span>Warehousing</span><span>REST APIs</span><span>Web scraping</span><span>Real-time processing</span><span>A/B testing</span><span>Hypothesis testing</span><span>Experimental design</span></div>
-          </div>
-        </div>
-
-        <div class="chart-card reveal d2">
-          <div class="chart-head">
-            <p class="mini-label">Interactive — hover the bars</p>
-            <div class="chart-toggle">
-              <button class="chart-btn active" data-chart="time">Time split</button>
-              <button class="chart-btn" data-chart="stack">Toolkit mileage</button>
-            </div>
-          </div>
-          <canvas id="chartCanvas" height="300" role="img" aria-label="Interactive bar chart"></canvas>
-          <p class="chart-note">Drawn on a canvas element, with no chart library.</p>
-        </div>
-      </div>
-    </div>
+  <section class="plain" id="skills" aria-labelledby="skills-t">
+    <h2 id="skills-t">Skills, and where I used them</h2>
+    <p class="intro">Each filled bubble is a project above. Click one to go there.</p>
+    <div class="matrix-wrap" tabindex="0" role="region" aria-label="Skills by question"><table class="matrix" id="matrix"></table></div>
+    <p class="matrix-note" id="matrixNote" aria-live="polite"></p>
+    <p class="also">I also work with R, C, Bash, Tableau, Power BI, Excel, AWS EC2 and web scraping.</p>
   </section>
 
-  <!-- ═══ WRITING ═══ -->
-  <section class="section" id="writing">
-    <div class="container">
-      <p class="section-label reveal">05 — Writing</p>
-      <div class="writing-grid">
-        <div class="reveal">
-          <h2 class="section-title">I also write about data.</h2>
-          <p class="writing-lede">6+ published articles on data science tutorials, research analysis, economic policy and global financial trends, plus three years editing other people's work as Chief Editor of the NYU Data Science Review, where our team grew viewership by 40%.</p>
-          <p class="writing-topics">Topics: the blue economy &amp; small-island states · global wealth diversity · gender-rights policy · D-Tale tutorials · CSR frameworks</p>
-        </div>
-        <div class="writing-links reveal d2">
-          <a class="pub-card" href="https://medium.com/@am12523" target="_blank" rel="noopener">
-            <span class="mini-label">Publication</span>
-            <b>NYU Data Science Review</b>
-            <span class="pub-role">Publication Head &amp; Chief Editor · Staff Writer</span>
-            <span class="pub-go">Read on Medium ↗</span>
-          </a>
-          <a class="pub-card" href="https://theeconreview.com/" target="_blank" rel="noopener">
-            <span class="mini-label">Publication</span>
-            <b>Economics Review at NYU</b>
-            <span class="pub-role">Secretary &amp; Treasurer · Staff Writer</span>
-            <span class="pub-go">Visit site ↗</span>
-          </a>
-        </div>
-      </div>
-    </div>
+  <section class="plain" id="writing" aria-labelledby="writing-t">
+    <h2 id="writing-t">Writing</h2>
+    <p class="intro">I’ve published more than six articles on data science, economic policy and global finance, and spent three years editing other people’s. As Publication Head and Chief Editor of the NYU Data Science Review, I led a team that grew viewership by 40%.</p>
+    <ul class="pubs">
+      <li><a href="https://medium.com/@am12523">NYU Data Science Review</a> Tutorials and research analysis, on Medium</li>
+      <li><a href="https://theeconreview.com/">Economics Review at NYU</a> Small-island economies, wealth and policy</li>
+    </ul>
   </section>
 
-  <!-- ═══ CONTACT ═══ -->
-  <section class="contact" id="contact">
-    <div class="container">
-      <p class="section-label light reveal">06 — Contact</p>
-      <h2 class="contact-title reveal">Let's build something<br/>with data<span class="accent-dot">.</span></h2>
-      <a class="contact-email reveal d2" href="mailto:ananya0414@gmail.com">ananya0414@gmail.com<span class="email-arrow">→</span></a>
-      <div class="contact-links reveal d3">
-        <a href="https://www.linkedin.com/in/ananya--mittal/" target="_blank" rel="noopener">LinkedIn ↗</a>
-        <a href="https://github.com/am12523" target="_blank" rel="noopener">GitHub ↗</a>
-        <a href="https://medium.com/@am12523" target="_blank" rel="noopener">Medium ↗</a>
-        <a href="resume.pdf" target="_blank" rel="noopener">Resume ⤓</a>
-      </div>
-    </div>
-    <footer class="footer">
-      <div class="container footer-inner">
-        <span>© 2026 Ananya Mittal</span>
-        <span class="footer-note">Plain HTML, CSS and JavaScript</span>
-        <a href="#top">Back to top ↑</a>
-      </div>
-    </footer>
+  <section class="contact" id="contact" aria-labelledby="contact-t">
+    <h2 id="contact-t">Your turn. Ask me something.</h2>
+    <p>I’m looking for data science and analytics roles.</p>
+    <a class="email" href="mailto:ananya0414@gmail.com">ananya0414@gmail.com</a>
+    <ul>
+      <li><a href="https://www.linkedin.com/in/ananya--mittal/">LinkedIn</a></li>
+      <li><a href="https://github.com/am12523">GitHub</a></li>
+      <li><a href="https://medium.com/@am12523">Medium</a></li>
+      <li><a href="resume.pdf">Résumé (PDF)</a></li>
+    </ul>
   </section>
-
 </main>
 
-<script src="script.js"></script>
+<button class="sheet-bar" id="sheetBar" type="button" aria-expanded="false" aria-controls="sheet"></button>
 </body>
 </html>
